@@ -7,14 +7,25 @@
   <meta name="description" content="Junhan Zhu, an undergraduate at Westlake University and incoming Ph.D. student at CUHK. Research in Efficient AI.">
   <link rel="canonical" href="https://alrightlone.github.io/">
   <link rel="icon" href="images/favicon/favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="css/academic.css">
+  <script src="js/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="site-header__inner">
+      <a class="site-monogram" href="#main" aria-label="Junhan Zhu — back to top">JZ</a>
       <nav class="site-nav" aria-label="Page sections">
         <a href="#bio">About</a>
+        <a href="#journey">Journey</a>
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#codebase">Projects</a>
@@ -23,6 +34,10 @@
         <a href="#awards">Awards</a>
         <a href="#academicservices">Services</a>
       </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
     </div>
   </header>
   <main id="main" class="site-container home">
@@ -39,9 +54,34 @@
       </figure>
     </section>
     <div class="home-content">
-    <section id="news" class="home-section" aria-labelledby="news-heading">
+    <section id="journey" class="home-section" data-section="Journey" aria-labelledby="journey-heading">
+      <h2 id="journey-heading">Journey</h2>
+      <ol class="journey">
+        <li>
+          <span class="journey-date">Mar 2025 –</span>
+          <span class="journey-name"><img class="journey-logo" src="images/westlake.png" alt="" width="20" height="20" loading="lazy" decoding="async">ENCODE Lab</span>
+          <span class="journey-place">Westlake University</span>
+        </li>
+        <li>
+          <span class="journey-date">Jan – Apr 2026</span>
+          <span class="journey-name"><img class="journey-logo" src="images/NTU.png" alt="" width="20" height="20" loading="lazy" decoding="async">NTU MMLab</span>
+          <span class="journey-place">Nanyang Technological University</span>
+        </li>
+        <li class="is-current" aria-current="true">
+          <span class="journey-date">2026 – Now</span>
+          <span class="journey-name"><img class="journey-wordmark" src="images/journey/tencent.svg" alt="Tencent" height="15" loading="lazy" decoding="async"></span>
+          <span class="journey-place">Research Intern</span>
+        </li>
+        <li class="is-future">
+          <span class="journey-date">2027 –</span>
+          <span class="journey-name"><img class="journey-logo" src="images/cuhk.gif" alt="" width="20" height="20" loading="lazy" decoding="async">CUHK</span>
+          <span class="journey-place">Ph.D. · <a href="https://wyliu.com/">Prof. Weiyang Liu</a></span>
+        </li>
+      </ol>
+    </section>
+    <section id="news" class="home-section" data-section="News" aria-labelledby="news-heading">
       <h2 id="news-heading">News</h2>
-      <div class="news-window" role="region" aria-labelledby="news-heading" tabindex="0">
+      <div class="news-static">
           <ul id="news-items" class="news-list">
             <li><time datetime="2026-10">Oct 2026</time><div>Our new preprint, <a href="https://arxiv.org/abs/2610.05014"><strong>MetaKernelBench</strong></a>, is available! We evaluate GPU kernel knowledge transfer across domain-specific languages. <a href="https://yige24.github.io/MetaKernelBench/">[project]</a> <a href="https://github.com/YIGE24/MetaKernelBench">[code]</a></div></li>
             <li><time datetime="2026-08">Aug 2026</time><div>I will start my Ph.D. at <a href="https://www.cuhk.edu.hk/english/"><strong>The Chinese University of Hong Kong (CUHK)</strong></a> in 2027, advised by <a href="https://wyliu.com/">Prof. Weiyang Liu</a>.</div></li>
@@ -61,8 +101,9 @@
             <li><time datetime="2023-07">Jul 2023</time><div>Admitted to Westlake University, skipping the final year of high school!</div></li>
           </ul>
       </div>
+      <button class="news-more" type="button" aria-expanded="false" aria-controls="news-items" hidden>Show all news items</button>
     </section>
-    <section id="publications" class="home-section" aria-labelledby="publications-heading">
+    <section id="publications" class="home-section" data-section="Publications" aria-labelledby="publications-heading">
       <h2 id="publications-heading">Publications</h2>
       <ul class="publication-legend" aria-label="Authorship background colors">
         <li><span class="legend-swatch legend-swatch--first" aria-hidden="true"></span>First author / co-first (listed first)</li>
@@ -118,7 +159,7 @@
         </div>
       </article>
     </section>
-    <section id="codebase" class="home-section" aria-labelledby="codebase-heading">
+    <section id="codebase" class="home-section" data-section="Projects" aria-labelledby="codebase-heading">
       <h2 id="codebase-heading">Selected Projects</h2>
       <article class="publication project">
         <a class="publication-image" href="https://github.com/Alrightlone/SparAlloc" aria-label="View SparAlloc: A Simple and Modular Framework for Decoupled Sparsity Allocation in Layerwise Pruning for LLM">
@@ -145,19 +186,19 @@
         </div>
       </article>
     </section>
-    <section id="writing" class="home-section" aria-labelledby="writing-heading">
+    <section id="writing" class="home-section" data-section="Blogs" aria-labelledby="writing-heading">
       <h2 id="writing-heading">Blogs</h2>
       <h3><a href="https://alrightlone.github.io/Lonely-Zone/">Lonely Zone</a></h3>
       <p class="writing-description">I share my research and personal thoughts on my blog.</p>
     </section>
-    <section id="education" class="home-section" aria-labelledby="education-heading">
+    <section id="education" class="home-section" data-section="Education" aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
       <article class="experience-item">
         <div class="experience-logo"><img src="images/cuhk.gif" alt="The Chinese University of Hong Kong logo" loading="lazy"></div>
         <div class="experience-copy">
           <h3><a href="https://www.cuhk.edu.hk/english/">The Chinese University of Hong Kong</a></h3>
           <div class="experience-role-grid"><p class="experience-role">Incoming Ph.D. Student</p><p class="experience-date">Starting 2027</p></div>
-          <p class="experience-meta">Advisor: <a href="https://wyliu.com/">Prof. Weiyang Liu</a><br>Research interests: Efficient AI</p>
+          <p class="experience-meta">Advisor: <a href="https://wyliu.com/">Prof. Weiyang Liu</a> · Research interests: Efficient AI</p>
         </div>
       </article>
       <article class="experience-item">
@@ -173,11 +214,11 @@
         <div class="experience-copy">
           <h3><a href="https://www.westlake.edu.cn/">Westlake University</a></h3>
           <div class="experience-role-grid"><p class="experience-role">B.Eng. in Electronic and Information Engineering</p><p class="experience-date">Jul 2023–present (expected 2027)</p></div>
-          <p class="experience-meta">Rank: 1 / 23. Admitted by skipping the final year of high school.<br>Research interests: Efficient AI</p>
+          <p class="experience-meta">Rank: 1 / 23 · Admitted by skipping the final year of high school · Research interests: Efficient AI</p>
         </div>
       </article>
     </section>
-    <section id="awards" class="home-section" aria-labelledby="awards-heading">
+    <section id="awards" class="home-section" data-section="Awards" aria-labelledby="awards-heading">
       <h2 id="awards-heading">Selected Honors &amp; Awards</h2>
       <ul class="awards-list">
         <li><span class="award-year">2026</span><div><strong>Zhejiang Provincial Government Scholarship</strong>, Zhejiang Provincial Government (6,000 RMB).</div></li>
@@ -188,9 +229,10 @@
         <li><span class="award-year">2024</span><div><strong>Hongyi Scholarship</strong>, Westlake University, for meaningful social activities.</div></li>
       </ul>
     </section>
-    <section id="academicservices" class="home-section" aria-labelledby="academicservices-heading">
+    <section id="academicservices" class="home-section" data-section="Services" aria-labelledby="academicservices-heading">
       <h2 id="academicservices-heading">Academic Services</h2>
-      <p class="service-description">Conference reviewer: NeurIPS 2026, ICLR 2027.<br>Journal reviewer: IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI).</p>
+      <p class="service-description">Conference reviewer: NeurIPS 2026, ICLR 2027.</p>
+      <p class="service-description">Journal reviewer: IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI).</p>
     </section>
     </div>
   </main>

@@ -16,12 +16,13 @@ Then open http://localhost:8000. You can also open `index.html` directly in a br
 
 ## Edit
 
-- `index.html`: biography, profile links, news, publications, projects, education, awards, and services.
-- `css/academic.css`: layout, typography, mobile styles, and print styles.
+- `index.html`: biography, journey timeline, news, publications, projects, education, awards, and services.
+- `css/academic.css`: layout, typography, dark mode, mobile styles, and print styles.
+- `js/site.js`: optional enhancements — highlights the current section in the nav and powers the news "show all" button.
 - `images/` and `work/`: existing images and PDFs.
 - `images/home/`: smaller homepage copies of the portrait and research figures; original images are retained.
 
-News appears between the biography and publications in a scrollable window. All entries are available using the mouse wheel, touch gestures, or keyboard when the window is focused. No JavaScript is required; printing expands the window to include all entries.
+News appears between the biography and publications as a static timeline. The six most recent entries are shown, and a "Show all" button reveals the rest. Without JavaScript every entry is shown and the button stays hidden. Printing always includes all entries.
 
 Publication backgrounds indicate authorship: yellow for first author (including co-first listed first), light blue for co-first listed second, and white for other collaborations. Each highlighted paper also includes a text label. The site does not depend on external font/icon libraries.
 
