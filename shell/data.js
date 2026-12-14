@@ -161,6 +161,15 @@ window.shellData = (function () {
 
     projects: [
       {
+        id: "stroke-by-stroke",
+        title: "Stroke by Stroke: An Oil Painter Written in Code",
+        links: [["code", "https://github.com/Alrightlone/stroke-by-stroke"]],
+        summary:
+          "Give it a picture and it repaints the whole thing on a blank canvas, one brush " +
+          "stroke at a time: six passes from a wide brush down to a single pixel, a few " +
+          "hundred thousand strokes, every frame saved."
+      },
+      {
         id: "sparalloc",
         title: "SparAlloc: A Simple and Modular Framework for Decoupled Sparsity Allocation in Layerwise Pruning for LLM",
         links: [["code", "https://github.com/Alrightlone/SparAlloc"]],
