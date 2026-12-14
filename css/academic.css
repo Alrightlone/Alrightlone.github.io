@@ -1174,22 +1174,6 @@ strong {
   border-top: 1px solid var(--line);
 }
 
-/* Stroke by Stroke's thumbnail is a square animation; give it room to read. */
-.project--tall {
-  grid-template-columns: 232px minmax(0, 1fr);
-}
-
-.project--tall .publication-image {
-  width: 232px;
-  min-height: 0;
-  background: #10151b;
-}
-
-.project--tall .publication-image img {
-  height: 210px;
-  object-fit: contain;
-}
-
 /* =========================================================
    Education
    ========================================================= */
@@ -1438,19 +1422,6 @@ strong {
 
   .publication-details {
     padding: 0 0.15rem 0.25rem;
-  }
-
-  .project--tall {
-    grid-template-columns: 1fr;
-  }
-
-  .project--tall .publication-image {
-    width: 100%;
-  }
-
-  .project--tall .publication-image img {
-    height: auto;
-    max-height: 240px;
   }
 
   .news-list {
