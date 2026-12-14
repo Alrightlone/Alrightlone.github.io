@@ -624,14 +624,16 @@
 
     theme: function (args) {
       var value = (args[0] || "").toLowerCase();
-      if (value === "auto") {
+      if (value === "auto" || value === "dark") {
         document.documentElement.removeAttribute("data-theme");
-        try { localStorage.removeItem("theme"); } catch (e) {}
-        out("Theme reset — this view defaults to dark.");
-      } else if (value === "light" || value === "dark") {
-        document.documentElement.setAttribute("data-theme", value);
-        try { localStorage.setItem("theme", value); } catch (e) {}
-        out("Theme set to " + value + ".");
+        try { localStorage.removeItem("shell-theme"); } catch (e) {}
+        out(value === "auto"
+          ? "Theme reset — this view defaults to dark."
+          : "Theme set to dark.");
+      } else if (value === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+        try { localStorage.setItem("shell-theme", "light"); } catch (e) {}
+        out("Theme set to light.");
       } else {
         out("usage: theme light | theme dark | theme auto");
       }
@@ -798,8 +800,13 @@
     if (themeBtn) {
       themeBtn.addEventListener("click", function () {
         var next = currentTheme() === "dark" ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("theme", next); } catch (e) {}
+        if (next === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          try { localStorage.setItem("shell-theme", "light"); } catch (e) {}
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+          try { localStorage.removeItem("shell-theme"); } catch (e) {}
+        }
         syncTheme();
       });
       syncTheme();

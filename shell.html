@@ -10,14 +10,16 @@
   <script>
     (function () {
       try {
-        var t = localStorage.getItem("theme");
-        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        // A key of this view's own: the academic homepage's choice must not
+        // bleed in. Anything other than an explicit "light" stays dark.
+        var t = localStorage.getItem("shell-theme");
+        if (t === "light") document.documentElement.setAttribute("data-theme", "light");
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="shell/shell.css?v=20261215">
-  <script src="shell/data.js?v=20261215" defer></script>
-  <script src="shell/shell.js?v=20261215" defer></script>
+  <link rel="stylesheet" href="shell/shell.css?v=20261215b">
+  <script src="shell/data.js?v=20261215b" defer></script>
+  <script src="shell/shell.js?v=20261215b" defer></script>
 </head>
 <body>
   <div class="workspace">
