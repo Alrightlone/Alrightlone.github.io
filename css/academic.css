@@ -556,7 +556,7 @@ strong {
 
 .profile-summary {
   max-width: 62ch;
-  margin-bottom: 0.9rem;
+  margin-bottom: 1.45rem;
   color: var(--muted);
   font-size: inherit;
   line-height: 1.66;
