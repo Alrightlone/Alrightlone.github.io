@@ -626,7 +626,7 @@
       if (value === "auto") {
         document.documentElement.removeAttribute("data-theme");
         try { localStorage.removeItem("theme"); } catch (e) {}
-        out("Theme follows the system again.");
+        out("Theme reset — this view defaults to dark.");
       } else if (value === "light" || value === "dark") {
         document.documentElement.setAttribute("data-theme", value);
         try { localStorage.setItem("theme", value); } catch (e) {}
@@ -736,10 +736,9 @@
 
   /* ---------------- Theme ---------------- */
 
+  /* This view is dark by default; a stored choice wins. */
   function currentTheme() {
-    var attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "light" || attr === "dark") return attr;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
 
   function syncTheme() {
@@ -803,13 +802,6 @@
         syncTheme();
       });
       syncTheme();
-    }
-
-    var media = window.matchMedia("(prefers-color-scheme: dark)");
-    if (typeof media.addEventListener === "function") {
-      media.addEventListener("change", function () {
-        if (!document.documentElement.getAttribute("data-theme")) syncTheme();
-      });
     }
 
     // Last-login line, in the visitor's own local time.

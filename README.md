@@ -27,7 +27,7 @@ Then open http://localhost:8000. You can also open `index.html` directly in a br
 - `index.html`: biography, journey timeline, news, publications, projects, education, awards, and services.
 - `css/academic.css`: layout, typography, dark mode, mobile styles, and print styles.
 - `js/site.js`: optional enhancements — highlights the current section in the nav, powers the news "show all" button, and handles the light/dark toggle.
-- `shell.html`, `shell/shell.css`, `shell/shell.js`: a terminal-style view of the same content. `shell/data.js` holds its text, so update it alongside `index.html`.
+- `shell.html`, `shell/shell.css`, `shell/shell.js`: a terminal-style view of the same content. `shell/data.js` holds its text, so update it alongside `index.html`; `shell/wordmark.svg` is the hand-set block lettering for the name (edit the paths, not a font).
 - `images/` and `work/`: existing images and PDFs.
 - `images/home/`: smaller homepage copies of the portrait and research figures; original images are retained.
 

@@ -23,25 +23,6 @@
   --gap: clamp(16px, 2.6vh, 26px);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-
-    --bg: #f7f6f2;
-    --bg-glow: #efece3;
-    --panel: #fffdf8;
-    --panel-edge: #d8d3c7;
-    --ink: #1d2329;
-    --muted: #5b6570;
-    --faint: #879099;
-    --green: #2b7a5b;
-    --cyan: #1d6c92;
-    --amber: #8a5f14;
-    --red: #b03a2e;
-    --rule: #e2ded4;
-  }
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -230,20 +211,11 @@ button:hover {
   stroke-linejoin: round;
 }
 
-.icon .sun { display: none; }
+.icon .sun { display: block; }
+.icon .moon { display: none; }
 
-:root[data-theme="dark"] .icon .sun { display: block; }
-:root[data-theme="dark"] .icon .moon { display: none; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon .sun { display: block; }
-  :root:not([data-theme="light"]) .icon .moon { display: none; }
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .icon .sun { display: none; }
-  :root:not([data-theme="dark"]) .icon .moon { display: block; }
-}
+:root[data-theme="light"] .icon .sun { display: none; }
+:root[data-theme="light"] .icon .moon { display: block; }
 
 /* ---------- Screen ---------- */
 
@@ -296,108 +268,24 @@ button:hover {
 }
 
 .welcome h1 {
-  margin: 0 0 0.45em;
-  font-size: clamp(1.85rem, 3.6vw, 2.6rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  text-wrap: balance;
+  margin: 0 0 0.5em;
 }
 
-.welcome h1 span {
-  margin-left: 0.4em;
-  color: var(--muted);
-  font-size: 0.52em;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  vertical-align: 0.24em;
-  white-space: nowrap;
+/* The name is a hand-set wordmark (shell/wordmark.svg), not a font. */
+.wordmark {
+  width: min(100%, 820px);
 }
 
-.role {
-  margin: 0 0 var(--gap);
-  max-width: 92ch;
-  color: var(--muted);
-  text-wrap: pretty;
+.wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--green) 22%, transparent));
 }
 
-.aff {
-  color: var(--ink);
-}
-
-.lede {
-  max-width: 88ch;
-  margin: 0 0 var(--gap);
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-.lede strong {
-  color: var(--green);
-  font-weight: 700;
-}
-
-.flash {
-  margin: 0 0 var(--gap);
-  max-width: 92ch;
-  padding-left: 0.95em;
-  border-left: 2px solid var(--amber);
-  color: var(--muted);
-}
-
-.flash .tag {
-  margin-right: 0.6em;
-  padding: 0.08em 0.42em;
-  border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
-  border-radius: 4px;
-  color: var(--amber);
-  font-size: 0.78em;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  vertical-align: 0.1em;
-}
-
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2em 0.55em;
-  margin: 0 0 var(--gap);
-  color: var(--muted);
-}
-
-.social i {
-  color: var(--faint);
-  font-style: normal;
-}
-
-.social a {
-  color: var(--cyan);
-  text-decoration: none;
-}
-
-.social a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-.try {
-  margin: 0;
-  color: var(--faint);
-  font-size: 0.93em;
-}
-
-.try button {
-  color: var(--cyan);
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.26em;
-}
-
-.try button:hover {
-  color: var(--ink);
-  text-decoration-style: solid;
+/* The mint gradient needs a little more weight on the light paper. */
+:root[data-theme="light"] .wordmark img {
+  filter: saturate(1.12) brightness(0.88);
 }
 
 /* ---------- Log ---------- */
@@ -794,11 +682,6 @@ button:hover {
   .screen {
     padding: 16px 14px 12px;
     border-radius: 11px;
-  }
-
-  .welcome h1 span {
-    display: block;
-    margin: 0.12em 0 0;
   }
 
   .run {
