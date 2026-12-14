@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0b0f14">
+  <title>Junhan Zhu — shell</title>
+  <meta name="description" content="A shell-style view of Junhan Zhu's homepage: biography, papers, projects and contact, typed as commands.">
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="shell/shell.css">
+  <script src="shell/data.js" defer></script>
+  <script src="shell/shell.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <header class="bar">
+      <a class="brand" href="shell.html" aria-label="Restart the session">junhan@westlake</a>
+      <nav class="chips" aria-label="Common commands">
+        <button type="button" data-run="bio">bio</button>
+        <button type="button" data-run="journey">journey</button>
+        <button type="button" data-run="news">news</button>
+        <button type="button" data-run="papers">papers</button>
+        <button type="button" data-run="contact">contact</button>
+      </nav>
+      <div class="controls">
+        <button class="icon" type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        </button>
+        <a class="icon web" href="index.html" title="Back to the academic homepage" aria-label="Back to the academic homepage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="M2.5 9h19M6 6.3h.01M9 6.3h.01"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="screen" id="screen" tabindex="-1">
+      <section class="welcome" id="welcome">
+        <p class="login" aria-hidden="true"></p>
+        <h1>Junhan Zhu <span lang="zh-CN">诸俊涵</span></h1>
+        <p class="role">
+          Research intern <span class="aff">@ Tencent</span> · Undergraduate
+          <span class="aff">@ <a href="https://www.westlake.edu.cn/" target="_blank" rel="noopener">Westlake University</a></span>
+          · Incoming Ph.D. <span class="aff">@ <a href="https://www.cuhk.edu.hk/english/" target="_blank" rel="noopener">CUHK</a> (2027)</span>
+        </p>
+        <p class="lede">My research focuses on <strong>Efficient AI</strong> — making models cheaper without making them worse. I work with <a href="https://huanwang.tech/" target="_blank" rel="noopener">Prof. Huan Wang</a> at Westlake, and from 2027 with <a href="https://wyliu.com/" target="_blank" rel="noopener">Prof. Weiyang Liu</a> at CUHK.</p>
+        <p class="flash"><span class="tag">latest</span> MetaKernelBench is on arXiv — a benchmark for GPU kernel knowledge transfer beyond code.</p>
+        <p class="social">
+          <a href="mailto:zhujunhan@westlake.edu.cn">email</a><i>·</i>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=kWEQRU0AAAAJ" target="_blank" rel="noopener">scholar</a><i>·</i>
+          <a href="https://github.com/Alrightlone" target="_blank" rel="noopener">github</a><i>·</i>
+          <a href="https://www.linkedin.com/in/junhan-zhu-005313361/" target="_blank" rel="noopener">linkedin</a><i>·</i>
+          <a href="https://x.com/Alright_lone" target="_blank" rel="noopener">x</a><i>·</i>
+          <a href="work/CV_JunhanZhu_8_25.pdf" target="_blank" rel="noopener">cv</a>
+        </p>
+        <p class="try">Try <button type="button" data-run="help">help</button>, <button type="button" data-run="tree">tree</button>, <button type="button" data-run="papers">papers</button>, <button type="button" data-run="neofetch">neofetch</button> or <button type="button" data-run="web">web</button> to go back.</p>
+      </section>
+
+      <noscript>
+        <p class="out">This view needs JavaScript. <a href="index.html">Open the academic homepage</a> instead.</p>
+      </noscript>
+
+      <div class="log" id="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
+
+      <form class="prompt" id="prompt" autocomplete="off">
+        <label class="ps1" for="line"><b>junhan</b>@<span class="host">westlake</span>:<span class="cwd" id="cwd">~</span><span class="dollar">$</span></label>
+        <span class="editor">
+          <input id="line" name="command" type="text" aria-label="Command" placeholder=""
+                 enterkeyhint="go" autocapitalize="none" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="512">
+          <i class="caret" aria-hidden="true"></i>
+        </span>
+        <button class="run" type="submit" aria-label="Run command">↵</button>
+      </form>
+    </main>
+
+    <footer class="hints">
+      <span><kbd>↑</kbd><kbd>↓</kbd> history</span>
+      <span><kbd>tab</kbd> complete</span>
+      <span><kbd>ctrl</kbd>+<kbd>l</kbd> clear</span>
+      <a href="index.html">← academic homepage</a>
+    </footer>
+  </div>
+</body>
+</html>

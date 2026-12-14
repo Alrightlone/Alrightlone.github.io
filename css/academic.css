@@ -431,8 +431,10 @@ strong {
 }
 
 /* Theme toggle */
-.theme-toggle {
+.theme-toggle,
+.shell-link {
   display: inline-flex;
+  text-decoration: none;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -452,16 +454,20 @@ strong {
   display: none;
 }
 
-.theme-toggle:hover {
+.theme-toggle:hover,
+.shell-link:hover {
   border-color: var(--ink);
   color: var(--ink);
+  text-decoration: none;
 }
 
-.theme-toggle:active {
+.theme-toggle:active,
+.shell-link:active {
   transform: rotate(-20deg) scale(0.94);
 }
 
-.theme-toggle svg {
+.theme-toggle svg,
+.shell-link svg {
   width: 16px;
   height: 16px;
 }

@@ -4,6 +4,14 @@ Personal academic website: https://alrightlone.github.io/
 
 This is a static HTML/CSS site. No dependency installation or build step is needed.
 
+## Two views
+
+`index.html` is the academic homepage. The small terminal icon in its header opens
+`shell.html`, where the same information can be read (or explored) as commands:
+`help`, `bio`, `journey`, `news`, `papers`, `ls`, `cat about.md`, `neofetch`, `web`.
+The terminal is a separate page, so the homepage loads no extra JavaScript for it.
+Both views read the light/dark preference from the same `localStorage` key.
+
 ## Preview locally
 
 From this repository's root, run:
@@ -18,7 +26,8 @@ Then open http://localhost:8000. You can also open `index.html` directly in a br
 
 - `index.html`: biography, journey timeline, news, publications, projects, education, awards, and services.
 - `css/academic.css`: layout, typography, dark mode, mobile styles, and print styles.
-- `js/site.js`: optional enhancements — highlights the current section in the nav and powers the news "show all" button.
+- `js/site.js`: optional enhancements — highlights the current section in the nav, powers the news "show all" button, and handles the light/dark toggle.
+- `shell.html`, `shell/shell.css`, `shell/shell.js`: a terminal-style view of the same content. `shell/data.js` holds its text, so update it alongside `index.html`.
 - `images/` and `work/`: existing images and PDFs.
 - `images/home/`: smaller homepage copies of the portrait and research figures; original images are retained.
 
