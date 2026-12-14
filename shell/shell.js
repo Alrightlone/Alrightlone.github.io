@@ -229,6 +229,7 @@
       }
       var cell = el("div");
       cell.appendChild(what);
+      if (r.where) cell.appendChild(document.createTextNode(" "));
       cell.appendChild(el("span", "where", r.where));
       box.appendChild(cell);
     });
