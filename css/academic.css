@@ -566,6 +566,17 @@ strong {
   color: var(--ink);
 }
 
+/* Command names in prose read as commands, not as emphasis. */
+.profile-summary code {
+  padding: 0.06em 0.34em;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--page-warm);
+  color: var(--accent-quiet);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
 .profile-links,
 .publication-links {
   display: flex;

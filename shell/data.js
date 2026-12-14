@@ -34,7 +34,8 @@ window.shellData = (function () {
         "[Prof. Huan Wang](https://huanwang.tech/) at Westlake University. In 2027, I will begin my " +
         "Ph.D. at [The Chinese University of Hong Kong (CUHK)](https://www.cuhk.edu.hk/english/), " +
         "advised by [Prof. Weiyang Liu](https://wyliu.com/).",
-      "I'm always open to collaborations and discussions. Feel free to reach out."
+      "I'm always open to collaborations and discussions. Feel free to reach out. " +
+        "If you like terminals, try the shell view: run `help`, `tree` or `papers` at the prompt."
     ],
 
     research:
@@ -51,6 +52,7 @@ window.shellData = (function () {
     ],
 
     news: [
+      { date: "Oct 2026", text: "Joined [Tencent](https://www.tencent.com/en-us/) as a **research intern**." },
       { date: "Oct 2026", text: "Our new preprint, **MetaKernelBench**, is available! We evaluate GPU kernel knowledge transfer across domain-specific languages. [project](https://yige24.github.io/MetaKernelBench/) [code](https://github.com/YIGE24/MetaKernelBench)" },
       { date: "Aug 2026", text: "I will start my Ph.D. at [**The Chinese University of Hong Kong (CUHK)**](https://www.cuhk.edu.hk/english/) in 2027, advised by [Prof. Weiyang Liu](https://wyliu.com/)." },
       { date: "Jun 2026", text: "Honored to receive the **SenseTime Scholarship**, one of only 30 recipients nationwide (20,000 RMB)!" },
