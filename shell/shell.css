@@ -280,12 +280,112 @@ button:hover {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--green) 22%, transparent));
+  filter: drop-shadow(0 0 26px color-mix(in srgb, var(--green) 24%, transparent));
 }
 
-/* The mint gradient needs a little more weight on the light paper. */
+/* The gradient needs a little more weight on the light paper. */
 :root[data-theme="light"] .wordmark img {
-  filter: saturate(1.12) brightness(0.88);
+  filter: saturate(1.1) brightness(0.9);
+}
+
+.role {
+  margin: 0 0 var(--gap);
+  max-width: 92ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.aff {
+  color: var(--ink);
+}
+
+.lede {
+  max-width: 88ch;
+  margin: 0 0 var(--gap);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.lede strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* The headline: an amber rule and amber text, as on the reference page. */
+.flash {
+  max-width: 92ch;
+  margin: 0 0 var(--gap) 0.35em;
+  padding: 0.35em 0.9em 0.35em 1em;
+  border-left: 4px solid color-mix(in srgb, var(--amber) 78%, transparent);
+  background: color-mix(in srgb, var(--amber) 7%, transparent);
+  color: var(--amber);
+  text-wrap: pretty;
+}
+
+.flash .tag {
+  margin-right: 0.6em;
+  padding: 0.06em 0.42em;
+  border: 1px solid color-mix(in srgb, var(--amber) 60%, transparent);
+  border-radius: 4px;
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.1em;
+}
+
+.flash a {
+  color: var(--amber);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.flash a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.55em;
+  margin: 0 0 var(--gap);
+  color: var(--muted);
+}
+
+.social i {
+  color: var(--faint);
+  font-style: normal;
+}
+
+.social a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.social a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.try {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.93em;
+}
+
+.try button {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.26em;
+}
+
+.try button:hover {
+  color: var(--green);
+  text-decoration-style: solid;
 }
 
 /* ---------- Log ---------- */

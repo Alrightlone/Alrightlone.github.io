@@ -1,33 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -10 826 152" role="img" aria-label="Junhan Zhu">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -12 768 152" role="img" aria-label="Junhan Zhu">
   <defs>
     <linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="#a4f4d2"/>
+      <stop stop-color="#a9f6d6"/>
       <stop offset=".36" stop-color="#4fd7a9"/>
       <stop offset=".7" stop-color="#58b4e2"/>
       <stop offset="1" stop-color="#e6b264"/>
     </linearGradient>
-    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="7"/>
-    </filter>
     <!-- Block letterforms on a 10 x 24 cell grid; one wordmark per name. -->
     <g id="name">
-    <path transform="translate(0 0)" d="M20 0h50v24h-50Z M50 0h20v120h-20Z M0 96h70v24h-70Z"/>
-    <path transform="translate(84 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M0 96h70v24h-70Z"/>
-    <path transform="translate(168 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M20 0L40 0L70 120L50 120Z"/>
-    <path transform="translate(252 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M0 48h70v24h-70Z"/>
-    <path transform="translate(336 0)" d="M0 0h70v24h-70Z M0 24h20v96h-20Z M50 24h20v96h-20Z M0 48h70v24h-70Z"/>
-    <path transform="translate(420 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M20 0L40 0L70 120L50 120Z"/>
-    <path transform="translate(556 0)" d="M0 0h70v24h-70Z M0 96h70v24h-70Z M50 24L70 24L20 96L0 96Z"/>
-    <path transform="translate(640 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M0 48h70v24h-70Z"/>
-    <path transform="translate(724 0)" d="M0 0h20v120h-20Z M50 0h20v120h-20Z M0 96h70v24h-70Z"/>
+    <path transform="translate(0 0)" d="M40 0h20v24h-20Z M40 24h20v24h-20Z M40 48h20v24h-20Z M40 72h20v24h-20Z M0 96h60v24h-60Z"/>
+    <path transform="translate(70 0)" d="M0 0h20v24h-20Z M50 0h20v24h-20Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h20v24h-20Z M50 48h20v24h-20Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h70v24h-70Z"/>
+    <path transform="translate(150 0)" d="M0 0h70v24h-70Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h20v24h-20Z M50 48h20v24h-20Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h20v24h-20Z M50 96h20v24h-20Z"/>
+    <path transform="translate(230 0)" d="M0 0h20v24h-20Z M50 0h20v24h-20Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h70v24h-70Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h20v24h-20Z M50 96h20v24h-20Z"/>
+    <path transform="translate(310 0)" d="M10 0h50v24h-50Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h70v24h-70Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h20v24h-20Z M50 96h20v24h-20Z"/>
+    <path transform="translate(390 0)" d="M0 0h70v24h-70Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h20v24h-20Z M50 48h20v24h-20Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h20v24h-20Z M50 96h20v24h-20Z"/>
+    <path transform="translate(510 0)" d="M0 0h70v24h-70Z M30 24h40v24h-40Z M20 48h40v24h-40Z M10 72h40v24h-40Z M0 96h70v24h-70Z"/>
+    <path transform="translate(590 0)" d="M0 0h20v24h-20Z M50 0h20v24h-20Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h70v24h-70Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h20v24h-20Z M50 96h20v24h-20Z"/>
+    <path transform="translate(670 0)" d="M0 0h20v24h-20Z M50 0h20v24h-20Z M0 24h20v24h-20Z M50 24h20v24h-20Z M0 48h20v24h-20Z M50 48h20v24h-20Z M0 72h20v24h-20Z M50 72h20v24h-20Z M0 96h70v24h-70Z"/>
     </g>
   </defs>
   <g transform="translate(0 10)">
-    <use href="#name" x="3" y="14" fill="#3f8f74" opacity=".38"/>
-    <use href="#name" fill="url(#fill)" filter="url(#soft)" opacity=".55"/>
     <use href="#name" fill="url(#fill)"/>
-  </g>
-  <g transform="translate(0 10)" fill="none" stroke="#061411" stroke-width="7" opacity=".22">
-    <use href="#name" x="4" y="10" filter="url(#soft)"/>
   </g>
 </svg>
