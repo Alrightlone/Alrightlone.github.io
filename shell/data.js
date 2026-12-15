@@ -34,7 +34,8 @@ window.shellData = (function () {
         "[Prof. Huan Wang](https://huanwang.tech/) at Westlake University. In 2027, I will begin my " +
         "Ph.D. at [The Chinese University of Hong Kong (CUHK)](https://www.cuhk.edu.hk/english/), " +
         "advised by [Prof. Weiyang Liu](https://wyliu.com/).",
-      "I'm always open to collaborations and discussions. Feel free to reach out.",
+      "I'm always open to collaborations and discussions. Feel free to reach out at " +
+        "[zhujunhan@westlake.edu.cn](mailto:zhujunhan@westlake.edu.cn).",
       "There is also this shell view — try `help`, `tree` or `papers` at the prompt."
     ],
 
