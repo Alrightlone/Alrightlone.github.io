@@ -11,7 +11,6 @@ window.shellData = (function () {
     linkedin: "https://www.linkedin.com/in/junhan-zhu-005313361/",
     x: "https://x.com/Alright_lone",
     blog: "https://alrightlone.github.io/Lonely-Zone/",
-    wechat: "images/Wechat.jpg",
     cv: "work/CV_JunhanZhu_8_25.pdf",
     slides: "work/Research.pdf"
   };
