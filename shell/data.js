@@ -20,16 +20,16 @@ window.shellData = (function () {
     name: "Junhan Zhu",
     nameZh: "诸俊涵",
     email: "zhujunhan@westlake.edu.cn",
-    updated: "2026-12-15",
+    updated: "2026-12-21",
     links: links,
 
     intro:
-      "Undergraduate at Westlake University (Electronic and Information Engineering), " +
-      "research intern at Tencent, incoming Ph.D. student at CUHK from 2027.",
+      "Undergraduate at Westlake University (Electronic and Information Engineering) " +
+      "and incoming Ph.D. student at CUHK (2027).",
 
     bio: [
-      "Hi! I'm Junhan Zhu, an undergraduate at [Westlake University](https://www.westlake.edu.cn/), " +
-        "majoring in Electronic and Information Engineering, and currently an intern at Tencent.",
+      "Hi! I'm Junhan Zhu, an undergraduate at [Westlake University](https://www.westlake.edu.cn/) " +
+        "majoring in Electronic and Information Engineering.",
       "My research focuses on **Efficient AI**. I work closely with " +
         "[Prof. Huan Wang](https://huanwang.tech/) at Westlake University. In 2027, I will begin my " +
         "Ph.D. at [The Chinese University of Hong Kong (CUHK)](https://www.cuhk.edu.hk/english/), " +
@@ -48,11 +48,12 @@ window.shellData = (function () {
     journey: [
       { when: "Mar 2025 —", what: "ENCODE Lab", where: "Westlake University · with Prof. Huan Wang" },
       { when: "Jan – Apr 2026", what: "NTU MMLab", where: "Nanyang Technological University · exchange" },
-      { when: "2026 — now", what: "Tencent", where: "Research intern" },
+      { when: "Oct – Dec 2026", what: "Tencent", where: "Research intern" },
       { when: "2027 —", what: "CUHK", where: "Ph.D. · advised by Prof. Weiyang Liu" }
     ],
 
     news: [
+      { date: "Dec 2026", text: "Two of our papers, [LVOmniBench](https://arxiv.org/abs/2603.19217) and **Saevia** (incoming), have been accepted to **ICLR 2027**! Congrats to [Keda](https://kd-tao.github.io/) and [Hesong](https://viridisgreen.github.io/)!" },
       { date: "Oct 2026", text: "Joined [Tencent](https://www.tencent.com/en-us/) as a **research intern**." },
       { date: "Oct 2026", text: "Our new preprint, **MetaKernelBench**, is available! We evaluate GPU kernel knowledge transfer across domain-specific languages. [project](https://yige24.github.io/MetaKernelBench/) [code](https://github.com/YIGE24/MetaKernelBench)" },
       { date: "Aug 2026", text: "I will start my Ph.D. at [**The Chinese University of Hong Kong (CUHK)**](https://www.cuhk.edu.hk/english/) in 2027, advised by [Prof. Weiyang Liu](https://wyliu.com/)." },
@@ -74,44 +75,45 @@ window.shellData = (function () {
 
     papers: [
       {
-        id: "obs-diff",
-        kind: "first",
-        badge: "First author",
-        title: "OBS-Diff: Accurate Pruning For Diffusion Models in One-Shot",
+        id: "saevia",
+        kind: "other",
+        badge: "incoming",
+        title: "Saevia: Spatiotemporal Token Compression with Attention Compensation for Efficient Video Understanding",
         authors:
-          "**Junhan Zhu**, [Hesong Wang](https://viridisgreen.github.io/), " +
-          "[Mingluo Su](https://github.com/sunshine-0903), [Zefang Wang](https://github.com/aden9460), " +
-          "[Huan Wang](https://huanwang.tech/)*",
-        venue: "ICLR 2026",
+          "[Hesong Wang](https://viridisgreen.github.io/), Lu Lu, [Xin Jin](https://jinxins.github.io/), " +
+          "**Junhan Zhu**, Chenhaowen Li, Jian Chen, Qiang Liu, [Huan Wang](https://huanwang.tech/)*",
+        venue: "ICLR 2027",
         accepted: true,
-        links: [
-          ["project page", "https://alrightlone.github.io/OBS-Diff-Webpage/"],
-          ["code", "https://github.com/Alrightlone/OBS-Diff"],
-          ["paper", "https://arxiv.org/abs/2510.06751"],
-          ["SDXL", "https://huggingface.co/Alrightlone/OBS-Diff-SDXL"],
-          ["SD3.5-Large", "https://huggingface.co/Alrightlone/OBS-Diff-SD3.5-Large"]
-        ],
+        links: [],
         summary:
-          "The first training-free, one-shot pruning framework for diffusion models, " +
-          "demonstrating broad applicability across diverse architectures and pruning granularities."
+          "Saevia merges and prunes video tokens, then adjusts attention to compensate. Across three " +
+          "models, it retains 95.3–99.2% of baseline accuracy with just 10% of the visual tokens."
       },
       {
-        id: "cr-diff",
-        kind: "cofirst",
-        badge: "Co-first author (second listed)",
-        title: "Cross-Resolution Diffusion Models via Network Pruning",
+        id: "lvomnibench",
+        kind: "other",
+        title: "LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs",
         authors:
-          "[Jiaxuan Ren](https://xuan9-9.github.io/)†, **Junhan Zhu**†, " +
-          "[Huan Wang](https://huanwang.tech/)*",
-        venue: "CVPR 2026 Findings",
+          "[Keda Tao](https://kd-tao.github.io/)†, [Yuhua Zheng](https://pillor9.github.io/)†, " +
+          "[Jia Xu](https://jiaxu0123.github.io/jiaxu/), [Wenjie Du](https://kurt232.github.io/), " +
+          "[Kele Shao](https://cokeshao.github.io/), [Hesong Wang](https://viridisgreen.github.io/), " +
+          "[Xueyi Chen](https://yige24.github.io/), [Xin Jin](https://jinxins.github.io/), " +
+          "**Junhan Zhu**, Bohan Yu, Weiqiang Wang, Jian Liu, [Can Qin](https://canqin.tech/), " +
+          "[Yulun Zhang](https://yulunzhang.com/), " +
+          "[Ming-Hsuan Yang](https://faculty.ucmerced.edu/mhyang/), [Huan Wang](https://huanwang.tech/)*",
+        venue: "ICLR 2027",
         accepted: true,
+        note: "Adopted by Qwen3.8-Omni for evaluation.",
+        noteHref: "https://arxiv.org/abs/2609.25611",
         links: [
-          ["project page", "https://xuan9-9.github.io/CR-Diff/"],
-          ["paper", "https://arxiv.org/abs/2604.05524"]
+          ["project page", "https://kd-tao.github.io/LVOmniBench/"],
+          ["code", "https://github.com/KD-TAO/LVOmniBench"],
+          ["paper", "https://arxiv.org/abs/2603.19217"],
+          ["dataset", "https://huggingface.co/datasets/KD-TAO/LVOmniBench"]
         ],
         summary:
-          "CR-Diff repurposes network pruning to improve generalization by removing " +
-          "\"adverse weights\" that cause degradation at non-default resolutions."
+          "LVOmniBench pairs 275 videos (10–90 minutes each) with 1,014 questions that require " +
+          "models to reason about both sound and visuals."
       },
       {
         id: "metakernelbench",
@@ -135,30 +137,44 @@ window.shellData = (function () {
           "distilled into natural-language skills transfers between CuTe DSL and TIRx."
       },
       {
-        id: "lvomnibench",
-        kind: "other",
-        badge: "Under review",
-        title: "LVOmniBench: Pioneering Long Audio-Video Understanding Evaluation for Omnimodal LLMs",
+        id: "cr-diff",
+        kind: "cofirst",
+        badge: "Co-first author (second listed)",
+        title: "Cross-Resolution Diffusion Models via Network Pruning",
         authors:
-          "[Keda Tao](https://kd-tao.github.io/)†, [Yuhua Zheng](https://pillor9.github.io/)†, " +
-          "[Jia Xu](https://jiaxu0123.github.io/jiaxu/), [Wenjie Du](https://kurt232.github.io/), " +
-          "[Kele Shao](https://cokeshao.github.io/), [Hesong Wang](https://viridisgreen.github.io/), " +
-          "[Xueyi Chen](https://yige24.github.io/), [Xin Jin](https://jinxins.github.io/), " +
-          "**Junhan Zhu**, Bohan Yu, Weiqiang Wang, Jian Liu, [Can Qin](https://canqin.tech/), " +
-          "[Yulun Zhang](https://yulunzhang.com/), " +
-          "[Ming-Hsuan Yang](https://faculty.ucmerced.edu/mhyang/), [Huan Wang](https://huanwang.tech/)*",
-        venue: "Under review",
-        accepted: false,
-        note: "Adopted by Qwen3.8-Omni for evaluation.",
-        noteHref: "https://arxiv.org/abs/2609.25611",
+          "[Jiaxuan Ren](https://xuan9-9.github.io/)†, **Junhan Zhu**†, " +
+          "[Huan Wang](https://huanwang.tech/)*",
+        venue: "CVPR 2026 Findings",
+        accepted: true,
         links: [
-          ["project page", "https://kd-tao.github.io/LVOmniBench/"],
-          ["code", "https://github.com/KD-TAO/LVOmniBench"],
-          ["paper", "https://arxiv.org/abs/2603.19217"],
-          ["dataset", "https://huggingface.co/datasets/KD-TAO/LVOmniBench"]
+          ["project page", "https://xuan9-9.github.io/CR-Diff/"],
+          ["paper", "https://arxiv.org/abs/2604.05524"]
         ],
         summary:
-          "A comprehensive benchmark for evaluating OmniLLMs in long audio-video understanding."
+          "CR-Diff repurposes network pruning to improve generalization by removing " +
+          "\"adverse weights\" that cause degradation at non-default resolutions."
+      },
+      {
+        id: "obs-diff",
+        kind: "first",
+        badge: "First author",
+        title: "OBS-Diff: Accurate Pruning For Diffusion Models in One-Shot",
+        authors:
+          "**Junhan Zhu**, [Hesong Wang](https://viridisgreen.github.io/), " +
+          "[Mingluo Su](https://github.com/sunshine-0903), [Zefang Wang](https://github.com/aden9460), " +
+          "[Huan Wang](https://huanwang.tech/)*",
+        venue: "ICLR 2026",
+        accepted: true,
+        links: [
+          ["project page", "https://alrightlone.github.io/OBS-Diff-Webpage/"],
+          ["code", "https://github.com/Alrightlone/OBS-Diff"],
+          ["paper", "https://arxiv.org/abs/2510.06751"],
+          ["SDXL", "https://huggingface.co/Alrightlone/OBS-Diff-SDXL"],
+          ["SD3.5-Large", "https://huggingface.co/Alrightlone/OBS-Diff-SD3.5-Large"]
+        ],
+        summary:
+          "The first training-free, one-shot pruning framework for diffusion models, " +
+          "demonstrating broad applicability across diverse architectures and pruning granularities."
       }
     ],
 

@@ -1133,6 +1133,7 @@ strong {
 .publication-authors strong {
   color: var(--ink);
   font-weight: 650;
+  white-space: nowrap;
 }
 
 .publication-venue {

@@ -308,7 +308,7 @@
     [
       ["host", "westlake.edu.cn"],
       ["shell", "zsh · efficient ai"],
-      ["now", "research intern @ tencent"],
+      ["now", "undergraduate @ westlake"],
       ["next", "ph.d. @ cuhk (2027)"],
       ["papers", data.papers.length + " · projects " + data.projects.length],
       ["uptime", "since jul 2023"],
