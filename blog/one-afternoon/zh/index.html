@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>一个下午、一个小时和 0.68 秒 · 诸俊涵</title>
-  <meta name="description" content="五年级的暑假，我用一整个下午研究怎么让进度条动起来。后来，AI 让我用大约一个小时玩到了当年想做的游戏。这到底帮我省了多少时间？">
+  <title>我把五年级没做完的游戏做完了 · 诸俊涵</title>
+  <meta name="description" content="五年级时，我用 Free Pascal 写了个文字游戏。我演诸大侠，同学演怪兽。后来我想把打斗的画面也做出来，直到昨天才用 Codex 补上了那一剑。">
   <meta name="author" content="Junhan Zhu">
   <link rel="canonical" href="https://alrightlone.github.io/blog/one-afternoon/zh/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/one-afternoon/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/one-afternoon/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/one-afternoon/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="一个下午、一个小时和 0.68 秒">
-  <meta property="og:description" content="五年级的暑假，我用一整个下午研究怎么让进度条动起来。后来，AI 让我用大约一个小时玩到了当年想做的游戏。这到底帮我省了多少时间？">
+  <meta property="og:title" content="我把五年级没做完的游戏做完了">
+  <meta property="og:description" content="五年级时，我用 Free Pascal 写了个文字游戏。我演诸大侠，同学演怪兽。后来我想把打斗的画面也做出来，直到昨天才用 Codex 补上了那一剑。">
   <meta property="og:image" content="https://alrightlone.github.io/blog/one-afternoon/media/after-school.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/one-afternoon/zh/">
   <meta property="og:locale" content="zh_CN">
@@ -50,12 +50,30 @@
   <main id="article" class="site-container">
     <article>
       <header class="byline">
-        <h1>一个下午、<span>一个小时</span><span>和 0.68 秒</span></h1>
+        <h1><span>我把五年级</span><span>没做完的游戏</span><span>做完了</span></h1>
         <p><a rel="author" href="../../../index.html">诸俊涵</a><span aria-hidden="true">·</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
       </header>
+      <figure id="trailer" class="trailer">
+        <video controls playsinline preload="none" width="1280" height="720" poster="../media/poster.webp" aria-label="《字符对决》宣传片">
+          <source src="../media/xy-duel.mp4" type="video/mp4">
+          <track kind="subtitles" label="English" srclang="en" src="../media/en.vtt">
+          <track kind="captions" label="中文" srclang="zh-CN" src="../media/zh.vtt">
+          <a href="../media/xy-duel.mp4">单独打开影片</a>
+        </video>
+        <figcaption>
+          <span>《那一剑》 <span aria-hidden="true">·</span> 1:06</span>
+          <a href="../media/xy-duel.mp4">单独打开影片</a>
+        </figcaption>
+      </figure>
       <div class="prose">
-        <p>小学五年级的暑假，我花了整整一个下午，研究怎么让一条进度条动起来。</p>
-        <p>我想要的效果其实就像下面这样。一个空框里，斜杠一根一根地往右长。比如第一条，长到 30% 就停。</p>
+        <p>我做的第一款游戏里有个角色叫“诸大侠”。我姓诸，诸葛亮的诸。诸大侠当然是我自己演，跟我对打的同学就只好演怪兽了。</p>
+        <p>那是小学五年级的暑假，编程老师在教我们用 Free Pascal 做游戏。印象里，我写的那个游戏就是两个人对打，从头到尾全是文字。按 X、Y、Z 这些键可以放不同的技能，每一招都有消耗，得算着用。</p>
+        <p>就这么个游戏，班上的同学居然玩得不亦乐乎。那是我头一回体会到，原来自己写个游戏给别人玩，能这么有成就感。</p>
+        <p>我就想，光看文字都这么好玩，要是能把打斗的画面也做出来呢？那时候受《王者荣耀》的影响，我特别想做个竞技场，让两个英雄在里面单挑。比如剑士，平时一挥剑就能打出一道剑气，开大的时候，一把大宝剑直接从天上劈下来。</p>
+        <p>结果我连剑士都不知道该怎么画。我那时没什么经验，Free Pascal 也只学了点皮毛，能在那个黑底窗口里画出来的东西实在有限。最后我干脆拿个 <b class="hero-x">X</b> 当剑士，对面站个 <b class="hero-y">Y</b>。让几道短横线从 X 飞到 Y 那边去，就算是剑气了。至于那把大宝剑，整个暑假过去了也没劈下来。</p>
+        <p>上一个游戏里，X 和 Y 还是用来放技能的键。到了这个游戏里，它俩得亲自上场打了。</p>
+        <p>印象里，那一整个暑假我都在折腾 Free Pascal 的一个库。具体叫什么我忘了，只记得名字里好像有个 Game。哪个语法不懂，哪条语句不会用，我就去百度百科或者 CSDN 上查。光是调个颜色都能调好久，改个数，跑一遍，看看好不好看，再换个颜色试试。特别费时间，也特别好玩。</p>
+        <p>就拿下面这个进度条来说，怎么让里面的斜杠一根一根地往右长，我研究了整整一个下午。</p>
         <figure id="swordsman" class="pascal">
           <div class="panel">
             <img src="../media/pascal.png" alt="Free Pascal 里的 X 剑士。绿色生存能力 30%，红色攻击伤害 40%，青色技能效果 90%，紫色操作难度 10%。" width="650" height="601">
@@ -65,22 +83,20 @@
             <span class="cover" aria-hidden="true"></span>
           </div>
           <figcaption>
-            <span>五年级时用 Free Pascal 做的英雄面板。截图是当年的，动画是这次补的。 <a href="../media/pascal.png">查看原图</a></span>
+            <span>截图是当年的，进度条动画是这次照着做的。 <a href="../media/pascal.png">查看原图</a></span>
             <button class="replay" type="button" hidden>
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v5h5"/><path d="M3 9a7 7 0 1 1 1 5"/></svg>重播
             </button>
           </figcaption>
         </figure>
-        <p>当时用的那个 Free Pascal 库叫什么，我已经忘了。只记得名字里好像有个 Game。印象里，我一整个暑假都在研究它。碰到看不懂的语法，或者不知道某条语句怎么用，就去翻百度百科，搜 CSDN，查完再回来试。</p>
-        <p>倒是调颜色有多好玩，我到现在都记得。改个数字，运行一下，看看这次是什么颜色。就这么改来改去，特别费时间，也特别有意思。</p>
-        <p>那会儿我只会一点 Free Pascal，受《王者荣耀》的启发，也想做个游戏，让两个英雄在一个场子里单挑。我把这个想法简化了又简化，最后场子左边站了个 <b class="hero-x">X</b>，右边站了个 <b class="hero-y">Y</b>。</p>
-        <p>X 是个剑士。普攻的时候，它会朝 Y 发射几道横线，我管那个叫剑气。大招我也想好了，一把比 X 大好几倍的剑从天上劈下来，狠狠地砸在 Y 身上。这个效果，我当时怎么也写不出来。</p>
-        <p>你再看一眼<a href="#swordsman">上面那张图</a>。攻击伤害，我只给了 40%。技能效果，我倒是给了足足 90%。</p>
-        <p>那 90%，我大概是打给脑子里那个版本的。</p>
+        <p>现在看这张图还挺好笑的。剑士是个字母，剑气是几道横线，我给他的“技能效果”打了 90%。</p>
         <hr>
-        <p>昨天，我把当年留下的三张截图发给了 AI 编程助手，凭记忆跟它讲了一遍这个游戏。我没给它当年的源码。说到大招，我的原话是“大宝剑劈下去啊，然后巴拉巴拉这一种”。</p>
-        <p>差不多一个小时以后，我就在浏览器里玩上了。剑士还是 X，对手还是 Y，连那句 <samp>WELCOME!&nbsp; Coke!</samp> 都还在。</p>
-        <p>这一次，可以按一下 <kbd>I</kbd> 了。</p>
+        <p>我小学的时候特别喜欢编程，一直以为自己长大了会当程序员。后来打编程竞赛不太顺利，说白了就是自己比较菜。慢慢地，我把更多精力放在了文化课上。等到上大学，我最开始读的是生物专业。</p>
+        <p>刚进大学的时候，我哪想得到自己后来会做 AI 研究，更想不到有一天还会用 AI 给五年级写的那个 X 补上大招。世事还真是无常啊。</p>
+        <p>昨天我翻出当年留下的三张截图，发给了 Codex。我没给它源码，就凭着记忆跟它讲了一遍这个游戏。讲到剑士的大招时，我的原话是“大宝剑劈下去啊，然后巴拉巴拉这一种”。</p>
+        <p>大概一个小时以后，我就在浏览器里玩上了。开头那段视频里，X 和 Y 打起来的画面就是这么来的。</p>
+        <p>这次我在 Codex 里用的是 GPT-6.3 Astra，推理强度选了 Max。我订的是 100 美元那档 Pro，具体用量没细算，估计只花了这周额度的 2% 到 3%。</p>
+        <p>我把这一招单独放在了下面。按 <kbd>I</kbd> 放大招，再按 <kbd>L</kbd> 让 Y 往后跳，看看躲不躲得开。</p>
         <figure class="duel" aria-label="试试这一剑">
           <div class="stage">
             <img src="../media/arena.webp" width="1280" height="522" loading="lazy" alt="月下擂台上的 X 和 Y。巨剑会砸向 Y 所在的位置，Y 可以后跃躲开。">
@@ -101,40 +117,20 @@
             <span class="result" role="status" data-ready="先让 X 劈一剑，再试试看能不能救下 Y。" data-alert="红圈亮了，快让 Y 后跃！" data-hit="命中了。再来一次，试试在剑落地前后跃。" data-safe="Y 躲开了！反应用时 {time} 秒。">重制版里，X 可以召唤巨剑，Y 有 0.68 秒躲开。</span>
           </figcaption>
         </figure>
-        <p>从 Y 脚下亮起红圈，到那把剑劈下来，游戏里默认留了 <strong>0.68&nbsp;秒</strong>。</p>
-        <p>以前我只顾着想，这把剑劈下来得有多帅。现在我开始替玩 Y 的人操心了。只给 0.4&nbsp;秒，会不会根本来不及躲？要是给足一秒钟，Y 都能大摇大摆地走出去了，谁还怕 X 的大招？你可以把上面这个数改一改，再试一次。</p>
-        <hr>
-        <p>我平时研究怎么让 AI 模型跑得更快。想知道一个改动能省多少时间，最直接的办法就是改之前跑一遍，改完以后再跑一遍。</p>
-        <p>那这次，AI 帮我省了多少时间？</p>
-        <p>这笔账我还真算不出来。要是重做这个游戏得再腾出一整个暑假，我最有可能做的，就是对着那三张截图笑一会儿，然后关掉文件夹。</p>
-        <p>关掉文件夹，只需要一秒钟。</p>
-        <p>这么算下来，AI 反倒让我在这个游戏上<em>多花了一个小时</em>。</p>
-        <p>有好多事，我很愿意花一个晚上去做，却很难为它们空出一个暑假。我想，这就是 AI 对我的意义之一。以前跟你聊起这个游戏，我最多能翻出几张截图给你看。现在，我可以把键盘往你那边挪一半。</p>
-        <p>那要是五年级的时候就有 AI，我能省下那个下午吗？</p>
-        <p>我猜也省不下来。我大概会搬把椅子，拉个同学坐到旁边。</p>
-        <p>“我选 X。你来当 Y 吧。”</p>
-        <p>光是为了这 0.68&nbsp;秒到底公不公平，我俩就能折腾一下午。</p>
+        <p>从红圈亮起来到剑落下去，中间有 0.68&nbsp;秒。觉得太好躲的话，可以改成 0.4&nbsp;秒试试。</p>
+        <p>我还真想把这个版本带回五年级那个暑假。当年那帮同学，光看文字都玩得那么起劲。要是让他们按一下 <kbd>I</kbd>，看见这么大一把剑从天上劈下来，会是什么反应？</p>
+        <p>我上小学的时候，花一整个暑假做个游戏也不觉得时间长，可惜好多东西不会写。换成现在，要是重做这个游戏还得花上几个月，我昨天估计也就翻翻截图，怀个旧，然后接着忙别的去了。</p>
+        <p>可一个小时，我肯定舍得花啊。</p>
+        <p>我想，AI 对我的意义有时候就这么简单。以前我只能把那三张截图发给老同学，问一句“还记得诸大侠吗？”</p>
+        <p>现在我能把游戏也一起发过去，再问一句“要不要来一局？”</p>
+        <p>这次有八个英雄，让他们先选。</p>
       </div>
-
-      <figure id="trailer" class="trailer">
-        <figcaption>
-          <h2>那一剑</h2>
-          <span>《字符对决》宣传片 <span aria-hidden="true">·</span> 1:06</span>
-        </figcaption>
-        <video controls playsinline preload="none" width="1280" height="720" poster="../media/poster.webp" aria-label="《字符对决》宣传片">
-          <source src="../media/xy-duel.mp4" type="video/mp4">
-          <track kind="subtitles" label="English" srclang="en" src="../media/en.vtt">
-          <track kind="captions" label="中文" srclang="zh-CN" src="../media/zh.vtt">
-          <a href="../media/xy-duel.mp4">单独打开影片</a>
-        </video>
-        <p class="credit">三张 Free Pascal 截图来自当年的游戏。书桌前的场景是想象中的画面，配乐是为短片创作的纯音乐《Readln》。 <a href="../media/xy-duel.mp4">单独打开影片</a></p>
-      </figure>
     </article>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../../index.html#writing">返回博客列表</a>
-      <a href="../index.html" lang="en" hreflang="en">An Afternoon, an Hour, and 0.68 Seconds</a>
+      <a href="../index.html" lang="en" hreflang="en">I Finally Finished the Game I Started in Fifth Grade</a>
     </div>
   </footer>
 </body>

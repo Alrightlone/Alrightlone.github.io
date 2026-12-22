@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>An Afternoon, an Hour, and 0.68 Seconds · Junhan Zhu</title>
-  <meta name="description" content="In fifth grade, I spent an afternoon making a progress bar move in Free Pascal. Years later, AI helped me finish the game. How much time did that actually save me?">
+  <title>I Finally Finished the Game I Started in Fifth Grade · Junhan Zhu</title>
+  <meta name="description" content="My classmates loved the text-only game I wrote in fifth grade. I wanted graphics in my next game but got stuck trying to draw a swordsman. Years later, I finished it with Codex.">
   <meta name="author" content="Junhan Zhu">
   <link rel="canonical" href="https://alrightlone.github.io/blog/one-afternoon/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/one-afternoon/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/one-afternoon/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/one-afternoon/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="An Afternoon, an Hour, and 0.68 Seconds">
-  <meta property="og:description" content="In fifth grade, I spent an afternoon making a progress bar move in Free Pascal. Years later, AI helped me finish the game. How much time did that actually save me?">
+  <meta property="og:title" content="I Finally Finished the Game I Started in Fifth Grade">
+  <meta property="og:description" content="My classmates loved the text-only game I wrote in fifth grade. I wanted graphics in my next game but got stuck trying to draw a swordsman. Years later, I finished it with Codex.">
   <meta property="og:image" content="https://alrightlone.github.io/blog/one-afternoon/media/after-school.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/one-afternoon/">
   <meta property="og:locale" content="en_US">
@@ -50,12 +50,31 @@
   <main id="article" class="site-container">
     <article>
       <header class="byline">
-        <h1>An Afternoon, an Hour, and <span>0.68 Seconds</span></h1>
+        <h1>I Finally Finished the Game I Started in <span>Fifth Grade</span></h1>
         <p><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
       </header>
+      <figure id="trailer" class="trailer">
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/poster.webp" aria-label="XY Duel trailer">
+          <source src="media/xy-duel.mp4" type="video/mp4">
+          <track kind="subtitles" label="English" srclang="en" src="media/en.vtt" default>
+          <track kind="captions" label="中文" srclang="zh-CN" src="media/zh.vtt">
+          <a href="media/xy-duel.mp4">Open the film</a>
+        </video>
+        <figcaption>
+          <span>That One Strike <span aria-hidden="true">·</span> 1:06</span>
+          <a href="media/xy-duel.mp4">Open the film</a>
+        </figcaption>
+      </figure>
       <div class="prose">
-        <p>One summer afternoon in fifth grade, I sat down to make a progress bar move. It took the whole afternoon.</p>
-        <p>I wanted a row of slashes to grow across an empty box, one slash at a time, and stop at, say, 30%.</p>
+        <p>My first game had two characters. One was a martial arts hero called <span lang="zh-CN">诸大侠</span>, or “Master Zhu.” Zhu is my last name, the same <span lang="zh-CN">诸</span> as in Zhuge Liang. Naturally, I played Master Zhu. The other kid got to be the monster.</p>
+        <p>I was in fifth grade, and that summer our programming teacher showed us how to make games in Free Pascal. As I remember it, mine was a two-player duel played entirely in text. You’d press keys like X, Y and Z to use different abilities. Each move had a cost, so you had to choose when to use it.</p>
+        <p>My classmates had a blast. I’d typed a bunch of code into a computer and somehow made something my friends actually wanted to play. I was so proud of that game.</p>
+        <p>For my next one, I wanted to see the fight.</p>
+        <p>I had <cite>Honor of Kings</cite> in mind. I wanted two heroes facing off in an arena. A swordsman would swing his blade and send a wave of energy across the screen. For his big move, an enormous sword would come crashing down from the sky.</p>
+        <p>Before I could get to any of that, I had to figure out how to draw a swordsman. That’s where I got stuck. I was new to Free Pascal, and there was only so much I could draw in that little black console window. In the end, I put an <b class="hero-x">X</b> on one side of the arena and a <b class="hero-y">Y</b> on the other. A few dashes flying from X to Y would have to do for the wave of energy. By the end of the summer, I still hadn’t gotten that sword to fall.</p>
+        <p>In my first game, X and Y were keys you pressed to make the characters fight. In the second, they had to do the fighting themselves.</p>
+        <p>I spent what felt like that entire summer trying to figure out a Free Pascal library. I can’t remember its name anymore. I think it had “Game” in it somewhere. I’d look up unfamiliar bits of syntax on Baidu Baike or dig through programming posts on CSDN. Even picking colors was fun. I’d change a number, run the program, see how I liked that shade, then do it all over again.</p>
+        <p>See the bars in this screenshot? I spent an entire afternoon figuring out how to get those little slashes to appear one at a time.</p>
         <figure id="swordsman" class="pascal">
           <div class="panel">
             <img src="media/pascal.png" alt="My Free Pascal swordsman profile. Green, red, cyan and purple bars show 30% viability, 40% attack damage, 90% skill effects and 10% difficulty." width="650" height="601">
@@ -71,16 +90,14 @@
             </button>
           </figcaption>
         </figure>
-        <p>It’s funny what sticks. I spent most of that summer trying to figure out a Free Pascal library whose name I can’t remember anymore. I think it had “Game” in it somewhere. Whenever I got stuck on a bit of syntax, I’d look it up on Baidu Baike or dig through posts on CSDN, then go back to the editor and try it.</p>
-        <p>I do remember how much fun I had changing the colors. I’d tweak a number, run the program and see what color I got. I could spend ages doing that.</p>
-        <p>I knew a little Free Pascal and I wanted to make a game. I’d been inspired by <cite>Honor of Kings</cite>, and the part I wanted was a duel between two heroes. By the time I’d scaled the idea down to something I could build, the two heroes were the letters <b class="hero-x">X</b> and <b class="hero-y">Y</b>.</p>
-        <p>X was a swordsman. His basic attack sent a few dashes flying across the screen toward Y. That was my way of drawing a wave of energy coming off the blade. For his ultimate, I pictured a sword several times his size dropping out of the sky onto Y. I never figured out how to make that happen.</p>
-        <p>Take another look at the <a href="#swordsman">stats</a>. I gave X 40% for attack damage and a very generous 90% for skill effects.</p>
-        <p>I think I was grading the version in my head.</p>
+        <p>Look at the third bar. My swordsman was a letter, his attack was a few dashes, and I still gave him a 90% rating for special effects.</p>
         <hr>
-        <p>Yesterday I gave an AI coding agent three screenshots from that summer and described the game from memory. I didn’t give it any of the old source code. My instructions for the ultimate, translated pretty much word for word, were “a big sword comes crashing down, blah blah blah, that kind of thing.”</p>
-        <p>About an hour later, I was playing it in my browser. X and Y were still letters. It even greeted me with the same <samp>WELCOME!&nbsp; Coke!</samp></p>
-        <p>This time, I could press <kbd>I</kbd>.</p>
+        <p>In elementary school, I loved programming so much that I took it for granted I’d grow up to be a programmer. Then I tried competitive programming. Honestly, I wasn’t very good at it. Gradually I started spending more time on my other classes. I went off to university as a biology major.</p>
+        <p>I had no idea then that I’d become an AI researcher. I certainly didn’t expect to use AI one day to give X that special move I’d imagined in fifth grade. Funny how things turn out.</p>
+        <p>Yesterday I dug up three screenshots from that summer and sent them to Codex. I didn’t give it any of the old source code. I just described the game as best I could remember it. My instructions for the swordsman’s big move, roughly translated, were “a big sword comes crashing down, blah blah blah, that kind of thing.”</p>
+        <p>About an hour later, I was playing it in my browser. That’s the game you see in the trailer at the top of this page.</p>
+        <p>I used GPT-6.3 Astra in Codex with reasoning set to Max. I’m on the $100 Pro plan, and I’d estimate the project used about 2–3% of my weekly allowance.</p>
+        <p>Here’s that one move. Press <kbd>I</kbd> to summon the sword, then <kbd>L</kbd> to make Y jump back before it lands.</p>
         <figure class="duel" aria-label="Try the sword strike">
           <div class="stage">
             <img src="media/arena.webp" width="1280" height="522" loading="lazy" alt="X and Y on a moonlit terrace. A giant sword falls where Y is standing unless Y jumps back.">
@@ -101,40 +118,20 @@
             <span class="result" role="status" data-ready="Try it once as X. Then try to save Y." data-alert="The red circle is on Y. Jump now!" data-hit="Hit! Try jumping back before the sword lands." data-safe="Y got away in {time} seconds!">In the remake, X can summon a giant sword. Y has 0.68 seconds to dodge.</span>
           </figcaption>
         </figure>
-        <p>By default, Y gets <strong>0.68&nbsp;seconds</strong> between the red circle appearing underfoot and the sword coming down.</p>
-        <p>I used to think about how spectacular that sword would look. Now I’m wondering how long the person playing Y should have to get out of the way. Would 0.4 seconds be unfair? If I gave Y a full second to stroll away, who’d be afraid of X? You can change the timing above and try it for yourself.</p>
-        <hr>
-        <p>Much of my research is about making AI models run faster. To measure a speedup, I can run the same job twice, once with a change and once without it.</p>
-        <p>So how much time did AI save me on this game?</p>
-        <p>If I’d had to set aside another summer to finish it, I probably would have smiled at those three screenshots for a minute and closed the folder.</p>
-        <p>Closing the folder takes about a second.</p>
-        <p>By that measure, AI got me to spend <em>an extra hour</em> on this game.</p>
-        <p>I think that’s one answer to the question of what AI is good for. There are plenty of things I’d gladly give an evening to, but couldn’t give a whole summer. Until yesterday, all I could do was show you a few screenshots. Now I can slide half the keyboard over to you.</p>
-        <p>Would I have saved that afternoon if I’d had AI in fifth grade?</p>
-        <p>I doubt it. I’d have pulled up another chair.</p>
-        <p>“I’ll be X. You be Y.”</p>
-        <p>We could easily have spent the whole afternoon arguing about whether 0.68&nbsp;seconds was fair.</p>
+        <p>You get 0.68&nbsp;seconds from the moment the red circle appears. Try changing it to 0.4&nbsp;seconds and see if you can still dodge.</p>
+        <p>I wish I could take this version back to that summer. My classmates had so much fun with nothing but text on a screen. I’d love to see their faces the first time they pressed <kbd>I</kbd> and that enormous sword came down.</p>
+        <p>At that age I was happy to spend a whole summer making a game. I just didn’t know how to build half the things I wanted. These days, if a project like this were going to take months, I’d probably look through the screenshots, feel nostalgic for a few minutes and get back to work.</p>
+        <p>But an hour? Of course I’d give it an hour.</p>
+        <p>For me, that’s part of what makes AI worth having. I could always have sent my old classmates those three screenshots and asked, “Remember Master Zhu?”</p>
+        <p>Now I can send them the game, too, and ask, “Up for another round?”</p>
+        <p>There are eight heroes to choose from this time. They get first pick.</p>
       </div>
-
-      <figure id="trailer" class="trailer">
-        <figcaption>
-          <h2>That One Strike</h2>
-          <span>XY Duel trailer <span aria-hidden="true">·</span> 1:06</span>
-        </figcaption>
-        <video controls playsinline preload="none" width="1280" height="720" poster="media/poster.webp" aria-label="XY Duel trailer">
-          <source src="media/xy-duel.mp4" type="video/mp4">
-          <track kind="subtitles" label="English" srclang="en" src="media/en.vtt" default>
-          <track kind="captions" label="中文" srclang="zh-CN" src="media/zh.vtt">
-          <a href="media/xy-duel.mp4">Open the film</a>
-        </video>
-        <p class="credit">The three Free Pascal screenshots are mine. The desk scenes are imagined, and the music is an original instrumental called <cite>Readln</cite>. <a href="media/xy-duel.mp4">Open the film</a></p>
-      </figure>
     </article>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../index.html#writing">Back to Blogs</a>
-      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">一个下午、一个小时和 0.68 秒</a>
+      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">我把五年级没做完的游戏做完了</a>
     </div>
   </footer>
 </body>

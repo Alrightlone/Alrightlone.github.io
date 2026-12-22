@@ -39,7 +39,7 @@ window.shellData = (function () {
     ],
 
     writing: [
-      { date: "Dec 2026", title: "An Afternoon, an Hour, and 0.68 Seconds",
+      { date: "Dec 2026", title: "I Finally Finished the Game I Started in Fifth Grade",
         en: "blog/one-afternoon/index.html", zh: "blog/one-afternoon/zh/index.html" }
     ],
 
