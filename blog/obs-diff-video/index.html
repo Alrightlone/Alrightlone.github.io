@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I Saved 73 Seconds and Lost a Panda · Junhan Zhu</title>
-  <meta name="description" content="For my undergraduate thesis, I took OBS-Diff from images to video. A five-second clip took 73 seconds less to generate. Then I went looking for the panda.">
+  <title>Training-Free Structured Pruning of Wan2.1 · Junhan Zhu</title>
+  <meta name="description" content="I extended OBS-Diff to text-to-video generation and evaluated inference speed, image quality and motion at two pruning targets on Wan2.1-T2V-1.3B.">
   <meta name="author" content="Junhan Zhu">
   <link rel="canonical" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="I Saved 73 Seconds and Lost a Panda">
-  <meta property="og:description" content="For my undergraduate thesis, I took OBS-Diff from images to video. A five-second clip took 73 seconds less to generate. Then I went looking for the panda.">
-  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/panda-dunk.webp">
+  <meta property="og:title" content="Training-Free Structured Pruning of Wan2.1">
+  <meta property="og:description" content="I extended OBS-Diff to text-to-video generation and evaluated inference speed, image quality and motion at two pruning targets on Wan2.1-T2V-1.3B.">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/hummingbird.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/obs-diff-video/">
-  <meta property="og:image:alt" content="Illustration of a panda going up for a dunk, its jersey dissolving into tiny squares.">
+  <meta property="og:image:alt" content="Hummingbird frames from the original Wan model, OBS-Diff and L1 pruning.">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_US">
   <meta property="article:published_time" content="2026-12-23">
@@ -29,9 +29,9 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/academic.css">
-  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="story.css?v=2">
   <script src="../../js/site.js" defer></script>
-  <script src="compare.js" defer></script>
+  <script src="compare.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#article">Skip to article</a>
@@ -52,33 +52,30 @@
   <main id="article" class="site-container">
     <article>
       <header class="cover">
-        <div>
-          <p class="kicker"><span lang="en">OBS-Diff-Video</span>Undergraduate thesis</p>
-          <h1>I Saved <em>73 Seconds</em><br>and Lost a Panda</h1>
-          <p class="byline"><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
-        </div>
-        <img src="media/panda-dunk.webp" width="1536" height="1024" fetchpriority="high" alt="Cover illustration of a panda leaping for a dunk, its orange jersey breaking up into pixels.">
+        <p class="kicker" lang="en">OBS-Diff-Video</p>
+        <h1>Training-Free Structured Pruning of Wan2.1</h1>
+        <p class="byline"><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
       </header>
 
       <div class="prose opening">
-        <p>One of the prompts I wrote for my undergraduate thesis asked for a panda in a basketball jersey dunking on an outdoor court.</p>
-        <p>I even tacked three words onto the end. <i>The net swinging.</i> I wanted that little bit of movement you see just after the ball goes through.</p>
+        <p>In <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a> (ICLR 2026), we studied one-shot pruning for text-to-image diffusion models. For my undergraduate thesis, I extended the method to <strong>Wan2.1-T2V-1.3B</strong>. I measured the effect of pruning on inference time, image quality and motion without fine-tuning the video model.</p>
+        <p>At pruning targets of 15% and 25%, OBS-Diff achieved <strong>1.17× and 1.27× speedups</strong>, respectively. Imaging quality stayed close to the original model in both cases, while VBench dynamic degree fell by 38% and 45%.</p>
       </div>
 
-      <figure class="comparison" id="dunk">
+      <figure class="comparison" id="pruning">
         <div class="viewer">
           <div class="frames">
             <div class="sample" data-row="0">
-              <div class="label">Unpruned</div>
-              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt=""></div>
+              <div class="label">Unpruned<small class="change">Δ 5.01</small></div>
+              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt=""></div>
             </div>
             <div class="sample" data-row="1">
-              <div class="label">OBS-Diff <span>15%</span></div>
-              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt=""></div>
+              <div class="label">OBS-Diff <span>15%</span><small class="change">Δ 3.11</small></div>
+              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt=""></div>
             </div>
             <div class="sample" data-row="2">
-              <div class="label">OBS-Diff <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt=""></div>
+              <div class="label">OBS-Diff <span>25%</span><small class="change">Δ 1.85</small></div>
+              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt=""></div>
             </div>
           </div>
           <div class="transport" hidden>
@@ -94,46 +91,72 @@
           </div>
         </div>
         <figcaption>
-          <span>Same prompt and seed, sampled once per second. Percentages are pruning targets. <span class="static">Showing the two-second mark.</span></span>
-          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/panda.png">Full grid<span aria-hidden="true"> ↗</span></a>
+          <span>Hummingbird, sampled once per second. Δ is the mean absolute pixel change between consecutive frames over the full clip. <span class="static">Showing the two-second mark.</span></span>
+          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/hummingbird.png">Full grid<span aria-hidden="true"> ↗</span></a>
         </figcaption>
-        <p class="sr-only description">The original shows a panda with a ball. At 15% the net fills much of the shot. At 25% there are two hoops and no visible panda.</p>
+        <p class="sr-only description">The original shows one hummingbird in close-up. At 15% a single bird remains visible. At 25% the flowers fill the frame and several smaller birds are visible.</p>
       </figure>
 
       <div class="prose">
-        <p>At the two-second mark, the original model has a panda in a red-and-white striped shirt holding a basketball. Whether it ever pulls off the dunk is hard to tell from these six frames.</p>
-        <p>At 15% pruning, the model took my request for a swinging net very seriously. It gave the net a close-up. At 25%, there’s a hoop in the foreground and another one off in the distance.</p>
-        <p>I count two hoops and zero pandas.</p>
+        <p>All three clips use the same prompt and seed. The original model shows a close-up of a hummingbird feeding. At 15%, a single bird remains the main subject. At 25%, several smaller birds appear among flowers that fill most of the frame. Subject size also affects pixel differences, so these values alone cannot tell us how fast the bird’s wings are moving.</p>
 
-        <h2>Where the 73 seconds came from</h2>
-        <p>I was the first author of <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a>, a paper we published at ICLR 2026. We were working with text-to-image diffusion models. Someone had already gone to considerable trouble to train one. How much of it could we take out to make it faster and still use it straight away? We called this training-free, one-shot pruning.</p>
-        <p>How do you decide what to take out?</p>
-        <p>Imagine two neurons that always produce the same number. The next layer multiplies one by 3 and the other by 5, then adds the results. I can drop either neuron, change the surviving weight to 8, and the next layer will never know the difference.</p>
-        <p>In practice I’m rarely that lucky. OBS-Diff estimates how close I can get to a layer’s original output if I remove a component and adjust the remaining weights to make up for it. A diffusion model cleans up noise over many steps. An early mistake can carry through all the steps that follow, so we give those early steps extra weight.</p>
-        <p>For my thesis I wanted to see how far that idea would take me with video. I picked a text-to-video model called <strong>Wan2.1-T2V-1.3B</strong>. On a single NVIDIA H20, I had to wait almost six minutes for five seconds of footage.</p>
-        <p>I used structured pruning, which meant removing whole attention heads and neurons. At a 25% pruning target, each attention module went from 12 heads to 9.</p>
-        <p>The median time to generate a clip fell from <strong>341.7 seconds</strong> to <strong>268.8</strong>. The difference, 72.9 seconds, is where I got the number in the title.</p>
+        <h2>Experimental setup</h2>
+        <p>I pruned spatiotemporal self-attention heads, text cross-attention heads and feed-forward neurons in all 30 transformer blocks. At the two pruning targets, each attention module retained 10 and 9 of its original 12 heads, respectively.</p>
+        <p><strong>OBS-Diff</strong> uses calibration data to estimate the error in a layer’s output from removing each head or neuron. It removes structures with low estimated error first and adjusts the surviving weights to compensate. The <strong>L1</strong> baseline ranks structures by the sum of their absolute weights and removes those with the smallest sums, without compensation. I ran both methods without post-pruning fine-tuning.</p>
       </div>
 
       <details class="method">
-        <summary>What came out of the model? What did calibration cost?</summary>
-        <p>In each of Wan’s 30 transformer blocks, I removed heads from both spatiotemporal self-attention and text cross-attention, along with neurons in the feed-forward network. At the 25% setting, the transformer had 19.5% fewer parameters, and its blocks needed 23.8% fewer multiply–accumulates.</p>
-        <p>One wrinkle in Wan is that it normalizes queries and keys across all heads together. Deleting three heads’ query and key projections outright would rescale the other nine. I kept those projections around to compute the normalization denominator. Only the nine surviving heads enter attention. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/obs_diff_video/wan.py">Wan implementation</a></p>
-        <p>For calibration I ran the original model on 100 image captions from GCC3M and collected layer input statistics across denoising steps. I used those statistics to calculate weight adjustments directly. Calibration took about 3.5 hours on eight GPUs, once for both pruning targets. The 73 seconds measure the saving at generation time.</p>
+        <summary>Calibration cost and Q/K normalization in Wan</summary>
+        <p>I ran the original model on 100 GCC3M image captions, collecting layer inputs across 50 denoising steps to construct a timestep-weighted Hessian. To account for the accumulation of early denoising errors, the weights decrease logarithmically from 1.2 to 0.8. Calibration took about 3.5 hours on eight GPUs. I reused the statistics for both pruning targets and excluded this one-time cost from generation times.</p>
+        <p>Wan applies RMSNorm across all heads for queries and keys separately. Removing the corresponding Q and K projections would change the normalization of the remaining heads. I kept those projections for the normalization statistics and excluded the pruned heads from attention. At the 25% target, the transformer had 19.5% fewer parameters. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/obs_diff_video/wan.py">Implementation</a></p>
       </details>
 
       <div class="prose">
-        <h2>50 steps and 81 frames</h2>
-        <p>If you read our original paper, you’ll find the word “timestep” all over it. We’d put a lot of thought into how pruning affects a model over time. With video, I had a second kind of time to worry about.</p>
-        <p>Starting with noise, the model takes <strong>50 steps</strong> to make the whole clip. When OBS-Diff gives more weight to the early steps, this is the timeline it’s working on.</p>
-        <p>Then you press play. You see <strong>81 frames</strong>. The ball was in the panda’s paws two seconds in. Where did it go by second five? My pruning objective never asks that question directly.</p>
-        <p>To see what pruning had changed, I picked six tests from a video generation benchmark called VBench. I generated 1,255 clips per configuration.</p>
-        <p>Imaging quality barely budged. The original scored 0.6819 and the 25% model scored 0.6808. Motion smoothness actually went up, from 0.9808 to 0.9913. Come to think of it, it’s easy to make a smooth transition between two frames when hardly anything moves.</p>
-        <p>So how often did anything move?</p>
+        <h2>Inference time and generation quality</h2>
+        <p>I generated 81 frames per clip at 832 × 480 and 16 fps on a single NVIDIA H20, using 50 denoising steps and a guidance scale of 5. Each configuration used the same 251 VBench prompts, with five samples per prompt and 1,255 clips in total.</p>
+      </div>
+
+      <figure id="results" class="results">
+        <fieldset class="table-target">
+          <legend>Pruning target</legend>
+          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
+          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
+        </fieldset>
+        <div class="scroll" role="region" aria-label="Scrollable experiment results" tabindex="0">
+          <table>
+            <caption class="sr-only">Performance and VBench results by pruning method and target</caption>
+            <thead>
+              <tr><th scope="col">Measure</th><th scope="col">Unpruned</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Generation (s)</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
+              <tr><th scope="row">Speedup</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
+              <tr><th scope="row">Parameters cut</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
+              <tr><th scope="row">Block MACs cut</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
+              <tr><th scope="row">File size (MB)</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
+              <tr><th scope="row">Subject consistency</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
+              <tr><th scope="row">Background consistency</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
+              <tr><th scope="row">Motion smoothness</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
+              <tr class="dd"><th scope="row">Dynamic degree</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
+              <tr><th scope="row">Aesthetic quality</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
+              <tr><th scope="row">Imaging quality</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Median generation time on one GPU and mean file size per clip. Parameter counts cover the full transformer. MACs include linear layers and attention in its 30 blocks. Column headings give target pruning ratios. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Raw data</a></figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>At each pruning target, the two methods produced identical layer dimensions, and median generation times differed by at most 0.1 seconds. Aesthetic quality varied substantially. At 25%, OBS-Diff scored 0.5230 and L1 scored 0.2413, compared with 0.6135 for the original model.</p>
+        <p>Raising the OBS-Diff target from 15% to 25% saved another 23.1 seconds per clip at the median. The loss in aesthetic quality relative to the original model grew from 6.7% to 14.8%.</p>
+
+        <h2>Motion smoothness and dynamic degree</h2>
+        <p>Of the 1,255 clips per configuration, VBench used 360 for subject consistency, motion smoothness and dynamic degree, 430 for background consistency and 465 for aesthetic and imaging quality.</p>
+        <p>VBench estimates displacement between sampled frames using optical flow. It classifies a clip as dynamic if enough frame pairs exceed a motion threshold. <a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">Dynamic degree</a> is the fraction of clips classified as dynamic.</p>
       </div>
 
       <figure id="motion" class="motion">
-        <h3>How many of the 360 clips passed the motion test?</h3>
+        <h3>Clips meeting the VBench motion threshold</h3>
         <div class="counts">
           <div>
             <span class="series">Unpruned</span>
@@ -172,17 +195,14 @@
             </svg>
           </div>
         </div>
-        <figcaption>One dot per clip. Orange dots show how many passed, calculated from the VBench dynamic degree scores. Dots are grouped by count.</figcaption>
+        <figcaption>72 prompts with five clips each. Orange counts are inferred from the reported dynamic degree scores and sample size.</figcaption>
       </figure>
 
       <div class="prose">
-        <p>VBench has a measure called <a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">dynamic degree</a>. It estimates how far things move between sampled frames using optical flow. If enough frame pairs clear a motion threshold, the clip passes. The score is the fraction of clips that pass.</p>
-        <p>This test used 72 prompts, with five clips per prompt. The scores work out to 224 passes for the original model, 139 at 15% pruning and 123 at 25%. That’s <strong>101 fewer clips, a drop of about 45%</strong>. It would be a stretch to say the panda was playing basketball 45% slower.</p>
+        <p>At 15% pruning, 85 fewer clips met the threshold than with the original model. Going from 15% to 25% reduced the count by a further 16. Meanwhile, motion smoothness rose from 0.9808 to 0.9913. Transitions between frames can be smooth even when very little moves over the course of a clip.</p>
 
-        <h2>Who got a perfect score?</h2>
-        <p>For comparison, I tried a simple rule called L1 pruning. Add up the absolute values of the weights belonging to each head or neuron. Cut the ones with the smallest totals first and leave the surviving weights alone.</p>
-        <p>At the same 25% target, L1 passed the motion test on all 360 clips. A perfect 1.0000.</p>
-        <p>Here’s its take on a hummingbird.</p>
+        <h2>Matched prompts and seeds</h2>
+        <p>I generated eight examples separately from the VBench evaluation, holding the prompt and seed fixed across models for each scene. The <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/motion_scores.json">frame difference Δ</a> uses the full clip. For each pixel I averaged its RGB channels, then took the absolute difference at the same location in consecutive frames and averaged over all pixels and 80 frame pairs.</p>
       </div>
 
       <figure class="comparison" id="gallery">
@@ -191,14 +211,14 @@
             <label class="scene">
               <span class="sr-only">Choose a scene</span>
               <select>
-                <option value="hummingbird" data-description="In the original, a hummingbird lowers its beak to a flower. At 15% it turns between red flowers. At 25% several birds appear. L1 shows green or grainy fields." data-prompt="A hummingbird hovers by a red flower, its wings a blur as it drinks.">Hummingbird</option>
-                <option value="panda" data-description="The panda handles the ball in the original. OBS-Diff shifts the focus to the hoop. L1 shows noise." data-prompt="A panda in a jersey dunks on an outdoor court. The net swings.">Panda dunk</option>
-                <option value="corgi" data-description="A corgi rides down a city street. The skateboard is still there after OBS-Diff, but the animal becomes rounder. L1 loses the street." data-prompt="At sunset a corgi on a skateboard weaves through pedestrians on a city street.">Skateboarding corgi</option>
-                <option value="boxing" data-description="Two animals face off under spotlights. OBS-Diff adds people and animals, crowding the shot. L1 loses the ring." data-prompt="Under the spotlights, a cat and a dog in boxing gloves spar as a referee looks on.">Boxing match</option>
-                <option value="teddy_dj" data-description="The teddy bear stands behind the decks. With OBS-Diff at 15% the bear is further back. At 25% it is hard to find among the lights. L1 loses the scene." data-prompt="A teddy bear works the turntables under flashing lights while toy animals dance.">Teddy bear DJ</option>
-                <option value="robot_chef" data-description="The robot stands behind a pancake. OBS-Diff moves the robot to the right and at 25% mainly shows a counter. L1 loses the scene." data-prompt="A little robot flips pancakes in a futuristic kitchen, flour hanging in the air.">Robot chef</option>
-                <option value="penguins" data-description="Penguins line a snowy slope above the sea. The OBS-Diff scenes have fewer penguins. L1 loses the scene." data-prompt="Penguins slide down a snowy slope one by one and splash into the sea.">Penguins</option>
-                <option value="astronaut" data-description="An astronaut floats with an electric guitar. OBS-Diff keeps the guitar and introduces many cables. L1 loses the scene." data-prompt="An astronaut floats inside a space station playing electric guitar. Cables drift by.">Guitar in space</option>
+                <option value="panda" data-change="2.12 2.00 0.99 12.92 57.50" data-description="The unpruned model shows a panda and basketball. The OBS-Diff frames focus on the hoop. L1 produces noise." data-prompt="A panda in a basketball jersey dunking a basketball into a hoop on an outdoor court, the net swinging.">Panda dunk</option>
+                <option value="hummingbird" data-change="5.01 3.11 1.85 3.87 29.46" data-description="In the original, a hummingbird lowers its beak to a flower. At 15% it turns between red flowers. At 25% several birds appear. L1 shows green or grainy fields." data-prompt="A close-up of a hummingbird hovering in front of a red flower, its wings blurring as it drinks nectar.">Hummingbird</option>
+                <option value="corgi" data-change="12.71 12.59 9.02 11.61 15.85" data-description="A corgi rides down a city street. The skateboard is still there after OBS-Diff, but the animal becomes rounder. L1 loses the street." data-prompt="A corgi riding a skateboard down a busy city street at sunset, weaving between pedestrians.">Skateboarding corgi</option>
+                <option value="boxing" data-change="3.63 2.92 2.97 7.13 22.46" data-description="Two animals face off under spotlights. OBS-Diff adds people and animals, crowding the shot. L1 loses the ring." data-prompt="A cat and a dog wearing boxing gloves, sparring in a boxing ring under bright spotlights, a referee watching from the side.">Boxing match</option>
+                <option value="teddy_dj" data-change="9.16 9.55 5.91 23.40 21.26" data-description="The teddy bear stands behind the decks. With OBS-Diff at 15% the bear is further back. At 25% it is hard to find among the lights. L1 loses the scene." data-prompt="A teddy bear DJing at a nightclub, spinning turntables under flashing colorful lights, a crowd of toy animals dancing below the stage.">Teddy bear DJ</option>
+                <option value="robot_chef" data-change="1.30 2.28 1.36 12.10 57.40" data-description="The robot stands behind a pancake. OBS-Diff moves the robot to the right and at 25% mainly shows a counter. L1 loses the scene." data-prompt="A tiny robot chef flipping pancakes in a futuristic kitchen, flour dust floating in the air.">Robot chef</option>
+                <option value="penguins" data-change="5.75 3.74 3.23 7.34 20.82" data-description="Penguins line a snowy slope above the sea. The OBS-Diff scenes have fewer penguins. L1 loses the scene." data-prompt="A line of penguins sliding one by one down a snowy hill and splashing into the ocean.">Penguins</option>
+                <option value="astronaut" data-change="6.55 5.87 5.41 21.32 22.75" data-description="An astronaut floats with an electric guitar. OBS-Diff keeps the guitar and introduces many cables. L1 loses the scene." data-prompt="An astronaut playing an electric guitar while floating weightlessly inside a space station, cables drifting around him.">Guitar in space</option>
               </select>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 5 5 5 5-5"/></svg>
             </label>
@@ -208,19 +228,19 @@
               <label><input type="radio" name="target" value="25" checked><span>25%</span></label>
             </fieldset>
           </div>
-          <p class="prompt" aria-live="polite">A hummingbird hovers by a red flower, its wings a blur as it drinks.</p>
+          <p class="prompt" aria-live="polite">A panda in a basketball jersey dunking a basketball into a hoop on an outdoor court, the net swinging.</p>
           <div class="frames">
             <div class="sample" data-row="0">
-              <div class="label">Unpruned</div>
-              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">Unpruned<small class="change">Δ 2.12</small></div>
+              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt="" loading="lazy"></div>
             </div>
             <div class="sample" data-row="2">
-              <div class="label">OBS-Diff <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">OBS-Diff <span>25%</span><small class="change">Δ 0.99</small></div>
+              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt="" loading="lazy"></div>
             </div>
             <div class="sample" data-row="4">
-              <div class="label">L1 <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">L1 <span>25%</span><small class="change">Δ 57.50</small></div>
+              <div class="window"><img width="1894" height="973" src="media/panda.webp" alt="" loading="lazy"></div>
             </div>
           </div>
           <div class="transport" hidden>
@@ -236,63 +256,21 @@
           </div>
         </div>
         <figcaption>
-          <span>Two methods at the same pruning target. One sample per second. <span class="static">Showing the two-second mark.</span></span>
-          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/hummingbird.png">Full grid<span aria-hidden="true"> ↗</span></a>
+          <span>Matched pruning targets. One sample per second. Δ uses all 81 frames. <span class="static">Showing the two-second mark.</span></span>
+          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/panda.png">Full grid<span aria-hidden="true"> ↗</span></a>
         </figcaption>
-        <p class="sr-only description">In the original, a hummingbird lowers its beak to a flower. At 15% it turns between red flowers. At 25% several birds appear. L1 shows green or grainy fields.</p>
+        <p class="sr-only description">The unpruned model shows a panda and basketball. The OBS-Diff frames focus on the hoop. L1 produces noise.</p>
       </figure>
 
       <div class="prose">
-        <p>TV static. Plenty of change from one frame to the next, as it turns out. Enough to fool the optical flow estimator. Aesthetic quality tells a different story. At 25% pruning, OBS-Diff scored 0.5230 and L1 scored just 0.2413.</p>
-        <p>There was another clue in the file sizes. At the same resolution, duration and encoding settings, the original model averaged 0.83 MB per clip. L1 averaged 3.99 MB. Random speckles are hard for a video encoder to predict. Nearly five times the storage, and I can’t find a single bird.</p>
-        <p>Now look at the OBS-Diff result. Lovely red flowers. Several little birds, even. What I’d asked for was a close-up of one hummingbird hovering, dipping its beak into a flower. At the two-second mark the original comes closest to that sentence.</p>
-        <p>Try the teddy bear DJ, too. Switch from 15% to 25%. The lights and the turntables survive. See if you can find the DJ.</p>
-        <p>That’s why I like to keep the prompt next to the frames. A beautifully steady shot of the same hoop for five seconds could score well on subject consistency. That metric never asks who I wanted in the shot.</p>
+        <p>The effect varies by prompt. In the space station example, the astronaut, electric guitar and surrounding cables remain clearly visible at 25% pruning. The mean frame difference drops from 6.55 to 5.41.</p>
+        <p>For the basketball prompt, the original model shows a panda holding a ball. At 25%, OBS-Diff keeps the court and hoop, but the panda is absent from all six sampled frames. A subject can be consistent throughout a clip even if it differs from the subject in the prompt.</p>
+        <p>At the same target, L1 produced noise with a mean frame difference of 57.50, compared with 2.12 for the original model. Noise can also distort optical flow estimates. This helps explain how L1 reached a dynamic degree of 1.0000 at 25% even though some of its outputs contained no recognizable scene.</p>
+
+        <h2>Conclusions and limitations</h2>
+        <p>OBS-Diff reduced inference time without fine-tuning and outperformed L1 in both imaging and aesthetic quality at matched compute. Relative to the original model, the largest decline at both pruning targets was in dynamic degree.</p>
+        <p>I tested only Wan2.1-T2V-1.3B. None of the six metrics directly evaluates whether a requested action occurs, so the frequency of these failures across the full evaluation set remains unknown.</p>
       </div>
-
-      <details class="results" id="results">
-        <summary>See all five runs and six VBench scores</summary>
-        <p>Wan2.1-T2V-1.3B &nbsp;·&nbsp; 832 × 480 &nbsp;·&nbsp; 16 fps &nbsp;·&nbsp; 81 frames &nbsp;·&nbsp; 50 steps &nbsp;·&nbsp; CFG 5</p>
-        <fieldset class="table-target">
-          <legend>Pruning target</legend>
-          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
-          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
-        </fieldset>
-        <div class="scroll" role="region" aria-label="Scrollable experiment results" tabindex="0">
-          <table>
-            <caption class="sr-only">Performance and VBench results by pruning method and target</caption>
-            <thead>
-              <tr><th scope="col">Measure</th><th scope="col">Unpruned</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Generation (s)</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
-              <tr><th scope="row">Speedup</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
-              <tr><th scope="row">Parameters cut</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
-              <tr><th scope="row">Block MACs cut</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
-              <tr><th scope="row">File size (MB)</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
-              <tr><th scope="row">Subject consistency</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
-              <tr><th scope="row">Background consistency</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
-              <tr><th scope="row">Motion smoothness</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
-              <tr class="dd"><th scope="row">Dynamic degree</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
-              <tr><th scope="row">Aesthetic quality</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
-              <tr><th scope="row">Imaging quality</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Times are medians on one NVIDIA H20. File sizes are means. Parameter counts cover the transformer. Multiply–accumulate counts (MACs) cover linear layers and attention inside its blocks.</p>
-        <p>The 15% and 25% targets round to whole heads. The 16% and 24% labels on the original grids come from the <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/scripts/make_figures.py">plotting script</a> rounding the reductions in MACs.</p>
-        <p>Each prompt yielded five clips. Subject consistency, dynamic degree and motion smoothness shared 72 prompts. Background consistency used 86, and the two quality metrics shared another 93. That adds up to 1,255 clips per configuration. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Source data</a></p>
-      </details>
-
-      <div class="prose ending">
-        <h2>When should I stop the clock?</h2>
-        <p>I’ve only tried this on one version of Wan. Even at 15%, where I saved about 50 seconds and imaging quality edged up, far fewer clips passed the motion test. At 25%, the aesthetic score fell by about 15% as well. None of the six scores I recorded tells me how often the model actually did what I asked.</p>
-        <p>Next time I’d like to start the clock when I hit Generate and stop it when I get a clip I can use. Every time I watch a result, sigh, and hit Generate again, the clock keeps running.</p>
-        <p>Imagine starting both models together, with each run taking exactly the median time. The pruned model finishes first. No panda. Even if I hit Generate again that very instant, I’m only 73 seconds into my second attempt when the original model finishes. My progress bar is barely past a quarter.</p>
-        <p>Of course, the original has to pass the same test. I want to see the panda leave the ground and put the ball through the hoop.</p>
-        <p>And I want to see the net swing.</p>
-      </div>
-
 
       <footer class="notes">
         <h2>Paper and experiment files</h2>
@@ -302,14 +280,14 @@
           <a href="https://huggingface.co/Alrightlone/OBS-Diff-Video">Model weights</a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Results <span>JSON</span></a>
         </nav>
-        <p>The cover is an AI illustration. All comparisons use <a href="https://github.com/Alrightlone/OBS-Diff-Video/tree/master/figures">frames from OBS-Diff-Video</a>. The <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/data/demo_prompts.txt">eight demo prompts</a> are separate from the VBench evaluation.</p>
+        <p><a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/data/demo_prompts.txt">Demo prompts</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/motion_scores.json">Frame differences</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/tree/master/figures">Original frame grids</a> · <a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">VBench motion test</a></p>
       </footer>
     </article>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../index.html#writing">All posts</a>
-      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">我省了 73 秒，弄丢了一只熊猫</a>
+      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">Wan2.1 的免训练结构化剪枝</a>
     </div>
   </footer>
 </body>

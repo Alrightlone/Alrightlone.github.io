@@ -35,7 +35,7 @@
         stop();
         return;
       }
-      // Open on the still discussed in the essay, but play all six samples.
+      // Start playback with the first of the six sampled frames.
       if (firstPlay || slider.valueAsNumber === end) show(0);
       firstPlay = false;
       button.classList.add("playing");
@@ -67,6 +67,8 @@
       const samples = player.querySelectorAll(".sample");
       const prompt = player.querySelector(".prompt");
       const description = figure.querySelector(".description");
+      scene.selectedIndex = 0;
+      let current = scene.selectedOptions[0];
 
       function setTarget() {
         const target = targets.querySelector(":checked").value;
@@ -76,11 +78,15 @@
         player.querySelectorAll(".label span").forEach(function (label) {
           label.textContent = target + "%";
         });
+        // One whole-clip statistic per row of the source figure.
+        const differences = current.dataset.change.split(" ");
+        samples.forEach(function (sample) {
+          sample.querySelector(".change").textContent = "Δ " + differences[sample.dataset.row];
+        });
       }
 
       // Only fetch another scene when requested. Keep the current three
       // frames in place as a group until the new sheet is ready.
-      let current = scene.value;
       async function loadScene() {
         stop();
         const option = scene.selectedOptions[0];
@@ -90,21 +96,22 @@
         try {
           await sheet.decode();
           if (option !== scene.selectedOptions[0]) return;
-          current = option.value;
+          current = option;
           images.forEach(function (img) { img.src = sheet.src; });
-          original.href = new URL(current + ".png", original.href).href;
+          original.href = new URL(current.value + ".png", original.href).href;
           prompt.textContent = option.dataset.prompt;
           description.textContent = option.dataset.description;
+          setTarget();
+          firstPlay = true;
         } catch (error) {
           if (option !== scene.selectedOptions[0]) return;
-          scene.value = current;
+          scene.value = current.value;
           prompt.textContent = player.dataset.error;
         } finally {
-          if (scene.value === current) player.removeAttribute("aria-busy");
+          if (scene.value === current.value) player.removeAttribute("aria-busy");
         }
       }
 
-      scene.value = "hummingbird";
       targets.addEventListener("change", setTarget);
       scene.addEventListener("change", loadScene);
       setTarget();

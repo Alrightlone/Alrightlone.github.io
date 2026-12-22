@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我省了 73 秒，弄丢了一只熊猫 · 诸俊涵</title>
-  <meta name="description" content="做本科毕设时，我把 OBS-Diff 从文生图用到了文生视频。生成一段五秒的视频，少等了七十多秒。扣篮的熊猫却不见了。">
+  <title>Wan2.1 的免训练结构化剪枝 · 诸俊涵</title>
+  <meta name="description" content="将 OBS-Diff 从文生图扩展到文生视频，在 Wan2.1-T2V-1.3B 上比较 15% 和 25% 结构化剪枝对推理速度、画面质量和运动表现的影响。">
   <meta name="author" content="Junhan Zhu">
   <link rel="canonical" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="我省了 73 秒，弄丢了一只熊猫">
-  <meta property="og:description" content="做本科毕设时，我把 OBS-Diff 从文生图用到了文生视频。生成一段五秒的视频，少等了七十多秒。扣篮的熊猫却不见了。">
-  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/panda-dunk.webp">
+  <meta property="og:title" content="Wan2.1 的免训练结构化剪枝">
+  <meta property="og:description" content="将 OBS-Diff 从文生图扩展到文生视频，在 Wan2.1-T2V-1.3B 上比较 15% 和 25% 结构化剪枝对推理速度、画面质量和运动表现的影响。">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/hummingbird.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/obs-diff-video/zh/">
-  <meta property="og:image:alt" content="插画中的熊猫腾空扣篮，球衣逐渐散成小方块。">
+  <meta property="og:image:alt" content="蜂鸟样例在原模型及两种剪枝方法下的采样帧。">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="zh_CN">
   <meta property="article:published_time" content="2026-12-23">
@@ -29,9 +29,9 @@
     })();
   </script>
   <link rel="stylesheet" href="../../../css/academic.css">
-  <link rel="stylesheet" href="../story.css">
+  <link rel="stylesheet" href="../story.css?v=2">
   <script src="../../../js/site.js" defer></script>
-  <script src="../compare.js" defer></script>
+  <script src="../compare.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#article">跳到正文</a>
@@ -52,33 +52,30 @@
   <main id="article" class="site-container">
     <article>
       <header class="cover">
-        <div>
-          <p class="kicker"><span lang="en">OBS-Diff-Video</span>本科毕设手记</p>
-          <h1>我省了 <em>73 秒</em>，<br>弄丢了一只熊猫</h1>
-          <p class="byline"><a rel="author" href="../../../index.html">诸俊涵</a><span aria-hidden="true">·</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
-        </div>
-        <img src="../media/panda-dunk.webp" width="1536" height="1024" fetchpriority="high" alt="封面插画，穿着橙色球衣的熊猫跃起扣篮，身后散落着像素块。">
+        <p class="kicker" lang="en">OBS-Diff-Video</p>
+        <h1><span lang="en">Wan2.1</span> 的免训练结构化剪枝</h1>
+        <p class="byline"><a rel="author" href="../../../index.html">诸俊涵</a><span aria-hidden="true">·</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
       </header>
 
       <div class="prose opening">
-        <p>做毕设的时候，我想让一只熊猫扣个篮。我在提示词里写，熊猫得穿着球衣，球场得是室外的。</p>
-        <p>写到最后，我还特地补了三个词，<i lang="en">the net swinging</i>。球都扣进去了，篮网总得晃两下吧。</p>
+        <p>在之前的工作 <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a>（ICLR 2026）中，我们提出了针对文生图扩散模型的免训练一次性剪枝方法。我的本科毕业设计将这套方法扩展到文生视频模型 <strong>Wan2.1-T2V-1.3B</strong>，评估剪枝对推理速度、画面质量和运动表现的影响。</p>
+        <p>目标剪枝率为 15% 和 25% 时，OBS-Diff 分别实现了 <strong>1.17× 和 1.27× 的推理加速</strong>。两组的成像质量得分都接近原模型，但 VBench 动态程度分别下降了 38% 和 45%。</p>
       </div>
 
-      <figure class="comparison" id="dunk">
+      <figure class="comparison" id="pruning">
         <div class="viewer">
           <div class="frames">
             <div class="sample" data-row="0">
-              <div class="label">原模型</div>
-              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt=""></div>
+              <div class="label">原模型<small class="change">Δ 5.01</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt=""></div>
             </div>
             <div class="sample" data-row="1">
-              <div class="label">OBS-Diff <span>15%</span></div>
-              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt=""></div>
+              <div class="label">OBS-Diff <span>15%</span><small class="change">Δ 3.11</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt=""></div>
             </div>
             <div class="sample" data-row="2">
-              <div class="label">OBS-Diff <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt=""></div>
+              <div class="label">OBS-Diff <span>25%</span><small class="change">Δ 1.85</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt=""></div>
             </div>
           </div>
           <div class="transport" hidden>
@@ -94,46 +91,72 @@
           </div>
         </div>
         <figcaption>
-          <span>提示词和随机种子相同，每秒取一帧。百分比为目标剪枝率。 <span class="static">图中为第 2 秒。</span></span>
-          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/panda.png">查看原图<span aria-hidden="true"> ↗</span></a>
+          <span>蜂鸟采蜜。每秒展示一帧。Δ 为整段视频相邻帧的平均像素差。 <span class="static">图中为第 2 秒。</span></span>
+          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/hummingbird.png">查看原图<span aria-hidden="true"> ↗</span></a>
         </figcaption>
-        <p class="sr-only description">原模型中的熊猫抱着篮球。15% 时一张篮网挡住了大半个画面。25% 时近处和远处各有一个篮筐，看不见熊猫。</p>
+        <p class="sr-only description">原模型生成单只蜂鸟的近景。15% 时仍可看到一只蜂鸟，25% 时画面中出现多只较小的鸟，花丛占据大部分画面。</p>
       </figure>
 
       <div class="prose">
-        <p>先看第 2 秒。原模型画的熊猫穿着红白条纹的衣服，球抱在怀里。至于它最后到底有没有把球扣进去，光看这六帧，我也不太敢说。</p>
-        <p>把目标剪枝率设成 15%，模型倒是很给我面子，给了篮网一个大特写。再剪到 25%，画面里近处一个篮筐，远处还有一个。</p>
-        <p>我数了数，两个篮筐，一只熊猫都没有。</p>
+        <p>同样的提示词和随机种子下，原模型生成的是一只蜂鸟吸蜜的近景。剪枝率为 15% 时，蜂鸟仍是画面主体。到 25% 时，花丛占据了大部分画面，几只鸟在画面中所占的面积都很小。主体大小也会影响帧间像素差，因此不能单凭这个数值判断蜂鸟振翅的快慢。</p>
 
-        <h2>这 73 秒是怎么算出来的</h2>
-        <p>我之前以第一作者的身份在 ICLR 2026 发了篇论文，叫 <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a>。那时候我们做的是文生图。扩散模型好不容易训练好了，我想从里面拆掉一些东西，让它画得快一点，拆完还能直接用，省得再训练一遍。这就是论文里说的免训练、一次性剪枝。</p>
-        <p>该拆哪一部分呢？</p>
-        <p>打个比方。假设有两个神经元，每次算出来的数都一样，下一层把一个乘以 3，另一个乘以 5，再加起来。那我就可以删掉其中一个，把剩下那个的系数改成 8。接在后面的那一层，压根儿就不知道少了个神经元。</p>
-        <p>真实的模型里，很难碰到两个这么合拍的神经元。于是 OBS-Diff 换了个问法。要是删掉其中一个，再把剩下的权重调一调，能把这一层的输出补回来多少？越容易补回来，就越适合剪掉。扩散模型要反复去噪，开头几步出了偏差，后面还会接着往下传，所以我们在估算时给前几步更大的权重。</p>
-        <p>到了本科毕设，我想看看这套办法用在视频上怎么样。我挑了一个文生视频模型 <strong>Wan2.1-T2V-1.3B</strong>。在一张 NVIDIA H20 上，生成这么一段 5 秒左右的视频，原模型要跑将近 6 分钟。</p>
-        <p>这次我做的是结构化剪枝，直接把整个注意力头、整个神经元从模型里拿掉。比如剪到 25% 这一档，每个注意力模块原来有 12 个头，现在只剩 9 个。</p>
-        <p>单条视频的生成耗时中位数从 <strong>341.7 秒</strong>降到了 <strong>268.8 秒</strong>。两数相减，72.9 秒。标题里的 73 秒就是这么来的。</p>
+        <h2>实验设置</h2>
+        <p>我对 Wan 的 30 个 Transformer 块做了结构化剪枝，剪枝对象包括时空自注意力头、文本交叉注意力头和前馈网络中的神经元。每个注意力模块原有 12 个头，剪枝率设为 15% 时保留 10 个，设为 25% 时保留 9 个。</p>
+        <p><strong>OBS-Diff</strong> 根据校准数据估计移除每个头或神经元带来的层输出误差，优先移除误差较小的结构，再调整保留的权重来补偿误差。作为对照，<strong>L1</strong> 按每个结构所含权重的绝对值之和排序，优先移除数值较小的结构，不做权重补偿。两种方法都没有进行剪枝后微调。</p>
       </div>
 
       <details class="method">
-        <summary>具体剪了什么？校准花了多久？</summary>
-        <p>我在 Wan 的 30 个 Transformer 块里，剪掉了部分时空自注意力头、文本交叉注意力头和前馈网络神经元。以 25% 这档为例，整个 Transformer 的参数量少了 19.5%，块内的乘加运算少了 23.8%。</p>
-        <p>这里有个容易漏掉的细节。Wan 会把所有头放在一起对 Q 和 K 做归一化。直接删掉 3 个头对应的投影，另外 9 个头的数值也会变。我保留了这部分 Q、K 投影来算归一化的分母，真正做注意力运算的只有剩下的 9 个头。<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/obs_diff_video/wan.py">实现代码</a></p>
-        <p>校准时，我用 100 条 GCC3M 图片描述让原模型跑了一遍，记录各层在不同去噪步的输入统计量，据此计算剪枝后的权重补偿。8 张 GPU 跑了约 3.5 小时。这份统计量可以给 15% 和 25% 两档共用。前面算的 73 秒只算生成阶段。</p>
+        <summary>校准成本与 Wan 的 Q/K 归一化</summary>
+        <p>我用 GCC3M 的 100 条图像描述运行原模型，收集 50 个去噪步的层输入，构建按时间步加权的 Hessian 矩阵。为减小早期去噪误差的累积效应，权重从 1.2 按对数衰减至 0.8。这次校准在 8 张 GPU 上耗时约 3.5 小时，两档剪枝率共用校准结果。下表的生成耗时不含校准。</p>
+        <p>Wan 对所有头的 Q、K 分别做跨头 RMSNorm。直接删除被剪头的 Q、K 投影会改变其余头的归一化结果。我保留了这些投影用于计算归一化统计量，只有留下的头参与后续注意力计算。目标剪枝率为 25% 时，Transformer 实际减少了 19.5% 的参数。<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/obs_diff_video/wan.py">实现代码</a></p>
       </details>
 
       <div class="prose">
-        <h2>50 步，81 帧</h2>
-        <p>翻开我们那篇文生图的论文，你会发现里面到处都是 <i lang="en">timestep</i> 这个词。我们当时花了很大力气研究“时间”。做了视频以后，我发现还有另一种时间要考虑。</p>
-        <p>模型从一团噪声出发，花 <strong>50 步</strong>，一点点把整段视频生成出来。OBS-Diff 给前几步更高的权重，说的是这个先后顺序。</p>
-        <p>等视频生成好了，你按下播放键，看到的是 <strong>81 帧</strong>。第 2 秒球还在熊猫手里，第 5 秒球到哪儿了？剪枝时，我没有单独去算这件事。</p>
-        <p>为了测测剪枝到底影响了什么，我用视频生成评测工具 VBench 跑了六项测试。每种配置生成了 1,255 条视频。</p>
-        <p>如果只看成像质量，原模型是 0.6819，剪到 25% 还有 0.6808。运动平滑度甚至从 0.9808 涨到了 0.9913。想想也挺合理，镜头里要是没什么东西动，相邻两帧看上去当然很平稳。</p>
-        <p>那到底有多少段视频，里面的东西真的动起来了？</p>
+        <h2>推理效率与生成质量</h2>
+        <p>我在单张 NVIDIA H20 上测量生成耗时。每段视频为 81 帧，分辨率 832 × 480，帧率 16 fps，去噪步数 50，CFG 设为 5。每种配置使用同一组 251 条 VBench 提示词，每条生成 5 次，共 1,255 段视频。</p>
+      </div>
+
+      <figure id="results" class="results">
+        <fieldset class="table-target">
+          <legend>剪枝比例</legend>
+          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
+          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
+        </fieldset>
+        <div class="scroll" role="region" aria-label="实验结果表格，可横向滚动" tabindex="0">
+          <table>
+            <caption class="sr-only">原模型和两种剪枝方法的性能及 VBench 得分</caption>
+            <thead>
+              <tr><th scope="col">指标</th><th scope="col">原模型</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">生成耗时（秒）</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
+              <tr><th scope="row">加速比</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
+              <tr><th scope="row">参数减少</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
+              <tr><th scope="row">乘加运算减少</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
+              <tr><th scope="row">文件大小（MB）</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
+              <tr><th scope="row">主体一致性</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
+              <tr><th scope="row">背景一致性</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
+              <tr><th scope="row">运动平滑度</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
+              <tr class="dd"><th scope="row">动态程度</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
+              <tr><th scope="row">美学质量</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
+              <tr><th scope="row">成像质量</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>生成耗时为单条视频的中位数，文件大小为平均值。参数量统计整个 Transformer，乘加运算量（MACs）统计 30 个块内的线性层和注意力运算。<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">原始数据</a></figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>在相同剪枝率下，OBS-Diff 和 L1 得到的模型各层维度相同，生成耗时中位数相差不超过 0.1 秒。两者的差异主要体现在生成质量上。以 25% 为例，OBS-Diff 的美学质量得分为 0.5230，L1 为 0.2413。原模型在这项指标上的得分是 0.6135。</p>
+        <p>对 OBS-Diff 而言，从 15% 进一步剪到 25%，每条视频的生成耗时中位数又减少了 23.1 秒。与原模型相比，美学质量得分的降幅从 6.7% 扩大到 14.8%。</p>
+
+        <h2>运动平滑度和动态程度</h2>
+        <p>1,255 段视频中，360 段用于评测主体一致性、运动平滑度和动态程度，430 段用于评测背景一致性，另外 465 段用于评测美学质量和成像质量。</p>
+        <p>VBench 用光流估计相邻采样帧之间的位移。一段视频中有足够多的帧对超过设定阈值，就会被判为有明显运动。<a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">动态程度</a>是这类视频占评测样本的比例。</p>
       </div>
 
       <figure id="motion" class="motion">
-        <h3>360 条视频中，有多少条被判定为“动了”？</h3>
+        <h3>VBench 动态程度评测中达到运动阈值的视频数</h3>
         <div class="counts">
           <div>
             <span class="series">原模型</span>
@@ -172,17 +195,14 @@
             </svg>
           </div>
         </div>
-        <figcaption>每个点代表一条视频，橙色表示通过运动检测。数量由 VBench 动态程度得分换算，按总数排列。</figcaption>
+        <figcaption>72 条提示词，每条生成 5 段视频。橙色点数由动态程度得分和样本量换算。</figcaption>
       </figure>
 
       <div class="prose">
-        <p>有一项测试叫<a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">动态程度</a>。它用光流估计画面里的东西在相邻采样帧之间挪了多远。有足够多次位移超过阈值，这条视频就算通过。最后看通过的比例。</p>
-        <p>这一项用了 72 条提示词，每条生成 5 次。按得分换算，原模型有 224 条通过，剪到 15% 剩下 139 条，剪到 25% 就只有 123 条。<strong>少了 101 条，降幅约 45%。</strong>这说的是过线的视频少了多少。具体到那只熊猫，可不能说它打球慢了 45%。</p>
+        <p>与原模型相比，OBS-Diff 在 15% 剪枝率下达到运动阈值的视频少了 85 条。剪枝率提高到 25% 后，又少了 16 条。与此同时，运动平滑度从原模型的 0.9808 逐步升至 0.9913。画面中的物体即使移动得很少，相邻帧之间的过渡也可以很平滑。</p>
 
-        <h2>谁拿了满分？</h2>
-        <p>为了有个对照，我还试了个很直接的剪法，叫 L1。把每个注意力头或神经元对应的权重取绝对值，加起来，谁的数小就先删谁，删完也不做补偿。</p>
-        <p>同样剪到 25%，L1 生成的 360 条视频全都通过了运动检测。满分，1.0000。</p>
-        <p>来看看它拍的蜂鸟。</p>
+        <h2>同一提示词下的生成结果</h2>
+        <p>以下 8 个场景单独生成，未计入 VBench 评测。每个场景固定提示词和随机种子。图中的 Δ 来自<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/motion_scores.json">完整视频的统计</a>，先将每个像素的 RGB 三通道取平均，再计算相邻帧对应像素的绝对差，最后对所有像素和 80 对相邻帧取平均。</p>
       </div>
 
       <figure class="comparison" id="gallery">
@@ -191,14 +211,14 @@
             <label class="scene">
               <span class="sr-only">选择场景</span>
               <select>
-                <option value="hummingbird" data-description="原模型里的蜂鸟把喙探进了花里。15% 时蜂鸟在花丛里转头，25% 时红花间出现好几只鸟。L1 的画面是绿色色块或噪点。" data-prompt="一只蜂鸟悬停在红花前，振翅吸蜜。">蜂鸟采蜜</option>
-                <option value="panda" data-description="原模型能看见熊猫在玩球，OBS-Diff 的镜头转向篮筐，L1 只能看见噪点。" data-prompt="穿着球衣的熊猫在室外球场扣篮，篮网随之晃动。">熊猫扣篮</option>
-                <option value="corgi" data-description="柯基踩着滑板穿过街道。OBS-Diff 保留了滑板，板上的小动物变圆了。L1 中看不见街道。" data-prompt="日落时，一只踩着滑板的柯基穿梭在街头的人群里。">柯基滑板</option>
-                <option value="boxing" data-description="两只动物在聚光灯下对峙。OBS-Diff 的画面挤进了更多人和动物。L1 里看不到擂台。" data-prompt="聚光灯下，猫和狗戴着拳套在擂台上对打，裁判在一旁观战。">猫狗拳赛</option>
-                <option value="teddy_dj" data-description="泰迪熊在调音台后打碟。OBS-Diff 在 15% 时熊退到了后方，25% 时很难从灯光里找到它。L1 失去了场景。" data-prompt="彩灯闪烁，泰迪熊在台上打碟，台下的玩具动物们跟着跳舞。">小熊打碟</option>
-                <option value="robot_chef" data-description="机器人站在煎饼后面。OBS-Diff 把机器人移到了右侧，25% 时主要能看到台面。L1 中看不到厨房。" data-prompt="小机器人在未来厨房里翻着煎饼，面粉飘在空中。">机器人厨师</option>
-                <option value="penguins" data-description="企鹅在海边的雪坡上排成一队。OBS-Diff 的画面里企鹅变少了。L1 里看不到雪坡。" data-prompt="一队企鹅挨个滑下雪坡，扑通扑通掉进海里。">企鹅下海</option>
-                <option value="astronaut" data-description="宇航员抱着电吉他漂浮。OBS-Diff 保留了吉他，周围的线缆多了起来。L1 中看不到宇航员。" data-prompt="宇航员漂浮在空间站里弹电吉他，身旁的线缆也飘了起来。">太空吉他</option>
+                <option value="panda" data-change="2.12 2.00 0.99 12.92 57.50" data-description="原模型出现一只熊猫和篮球。OBS-Diff 的画面以篮筐为主，L1 的画面为噪声。" data-prompt="穿着球衣的熊猫在室外球场扣篮，篮网随之晃动。">熊猫扣篮</option>
+                <option value="hummingbird" data-change="5.01 3.11 1.85 3.87 29.46" data-description="原模型里的蜂鸟把喙探进了花里。15% 时蜂鸟在花丛里转头，25% 时红花间出现好几只鸟。L1 的画面是绿色色块或噪点。" data-prompt="蜂鸟悬停在红花前吸蜜的特写，快速振动的翅膀呈现出运动模糊。">蜂鸟采蜜</option>
+                <option value="corgi" data-change="12.71 12.59 9.02 11.61 15.85" data-description="柯基踩着滑板穿过街道。OBS-Diff 保留了滑板，板上的小动物变圆了。L1 中看不见街道。" data-prompt="日落时，一只踩着滑板的柯基穿梭在街头的人群里。">柯基滑板</option>
+                <option value="boxing" data-change="3.63 2.92 2.97 7.13 22.46" data-description="两只动物在聚光灯下对峙。OBS-Diff 的画面挤进了更多人和动物。L1 里看不到擂台。" data-prompt="聚光灯下，猫和狗戴着拳套在擂台上对打，裁判在一旁观战。">猫狗拳赛</option>
+                <option value="teddy_dj" data-change="9.16 9.55 5.91 23.40 21.26" data-description="泰迪熊在调音台后打碟。OBS-Diff 在 15% 时熊退到了后方，25% 时很难从灯光里找到它。L1 失去了场景。" data-prompt="彩灯闪烁，泰迪熊在台上打碟，台下的玩具动物们跟着跳舞。">小熊打碟</option>
+                <option value="robot_chef" data-change="1.30 2.28 1.36 12.10 57.40" data-description="机器人站在煎饼后面。OBS-Diff 把机器人移到了右侧，25% 时主要能看到台面。L1 中看不到厨房。" data-prompt="小机器人在未来厨房里翻着煎饼，面粉飘在空中。">机器人厨师</option>
+                <option value="penguins" data-change="5.75 3.74 3.23 7.34 20.82" data-description="企鹅在海边的雪坡上排成一队。OBS-Diff 的画面里企鹅变少了。L1 里看不到雪坡。" data-prompt="一队企鹅依次滑下雪坡，落入海中溅起水花。">企鹅下海</option>
+                <option value="astronaut" data-change="6.55 5.87 5.41 21.32 22.75" data-description="宇航员抱着电吉他漂浮。OBS-Diff 保留了吉他，周围的线缆多了起来。L1 中看不到宇航员。" data-prompt="宇航员漂浮在空间站里弹电吉他，身旁的线缆也飘了起来。">太空吉他</option>
               </select>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m2 5 5 5 5-5"/></svg>
             </label>
@@ -208,19 +228,19 @@
               <label><input type="radio" name="target" value="25" checked><span>25%</span></label>
             </fieldset>
           </div>
-          <p class="prompt" aria-live="polite">一只蜂鸟悬停在红花前，振翅吸蜜。</p>
+          <p class="prompt" aria-live="polite">穿着球衣的熊猫在室外球场扣篮，篮网随之晃动。</p>
           <div class="frames">
             <div class="sample" data-row="0">
-              <div class="label">原模型</div>
-              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">原模型<small class="change">Δ 2.12</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt="" loading="lazy"></div>
             </div>
             <div class="sample" data-row="2">
-              <div class="label">OBS-Diff <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">OBS-Diff <span>25%</span><small class="change">Δ 0.99</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt="" loading="lazy"></div>
             </div>
             <div class="sample" data-row="4">
-              <div class="label">L1 <span>25%</span></div>
-              <div class="window"><img width="1894" height="973" src="../media/hummingbird.webp" alt="" loading="lazy"></div>
+              <div class="label">L1 <span>25%</span><small class="change">Δ 57.50</small></div>
+              <div class="window"><img width="1894" height="973" src="../media/panda.webp" alt="" loading="lazy"></div>
             </div>
           </div>
           <div class="transport" hidden>
@@ -236,80 +256,38 @@
           </div>
         </div>
         <figcaption>
-          <span>在同一剪枝比例下比较两种方法。每秒取一帧。 <span class="static">图中为第 2 秒。</span></span>
-          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/hummingbird.png">查看原图<span aria-hidden="true"> ↗</span></a>
+          <span>相同剪枝率下的对照。每秒展示一帧，Δ 按全部 81 帧计算。 <span class="static">图中为第 2 秒。</span></span>
+          <a class="original" href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/panda.png">查看原图<span aria-hidden="true"> ↗</span></a>
         </figcaption>
-        <p class="sr-only description">原模型里的蜂鸟把喙探进了花里。15% 时蜂鸟在花丛里转头，25% 时红花间出现好几只鸟。L1 的画面是绿色色块或噪点。</p>
+        <p class="sr-only description">原模型出现一只熊猫和篮球。OBS-Diff 的画面以篮筐为主，L1 的画面为噪声。</p>
       </figure>
 
       <div class="prose">
-        <p>满屏雪花。要说两帧之间有没有变化，那变化可太大了。光流估计也会被这些噪点骗过去。换个指标看，同样是 25% 这档，OBS-Diff 的美学评分有 0.5230，L1 只剩下 0.2413。</p>
-        <p>还有个地方能看出端倪。同样的分辨率、时长和编码设置，原模型生成的视频平均每条 0.83 MB，L1 这档有 3.99 MB。画面里到处是很难预测的噪点，压起来格外费劲。一只蜂鸟都找不到，文件倒是大了将近 5 倍。</p>
-        <p>再看中间那幅 OBS-Diff 的结果。红花挺漂亮，鸟也有好几只。可我想看的是一只蜂鸟悬在半空，把嘴伸进花里吸蜜。拿第 2 秒那张图去比，反倒是原模型最接近我写的那句话。</p>
-        <p>你也可以把场景换成“小熊打碟”，再从 15% 切到 25%。调音台和灯光都还在。再找找 DJ。</p>
-        <p>这也是为什么我会把提示词和画面放在一起看。要是从第一帧到最后一帧，镜头都稳稳对着同一个篮筐，主体一致性完全可以很高。至于我想拍的主角是谁，这项指标根本没问。</p>
+        <p>不同场景的结果有明显差异。在“太空吉他”样例中，剪枝率达到 25% 时，宇航员、电吉他和周围的线缆仍然清晰可辨。平均帧间像素差从 6.55 降至 5.41。</p>
+        <p>在“熊猫扣篮”样例中，原模型生成了熊猫持球的画面。OBS-Diff 在 25% 时保留了球场和篮筐，但六张采样帧里都看不到熊猫。VBench 的主体一致性衡量同一段视频中主体是否稳定，无法判断主体是否符合提示词。</p>
+        <p>L1 在同一设置下生成了噪声，帧间像素差达到 57.50，原模型只有 2.12。噪声也会干扰光流估计。这有助于解释为什么 L1 在 25% 时的动态程度高达 1.0000，尽管部分样例已经无法辨认出场景。</p>
+
+        <h2>结论与局限</h2>
+        <p>OBS-Diff 在不微调的情况下缩短了 Wan2.1 的生成时间。在相同计算量下，两档剪枝率的成像质量和美学质量得分都高于 L1。与原模型相比，下降最明显的指标是动态程度。</p>
+        <p>目前只测试了 Wan2.1-T2V-1.3B。六项指标都没有直接衡量提示词中的动作是否完成，因此还无法量化这类偏差在整个评测集中的发生率。</p>
       </div>
-
-      <details class="results" id="results">
-        <summary>查看五组实验的完整数据</summary>
-        <p>Wan2.1-T2V-1.3B &nbsp;·&nbsp; 832 × 480 &nbsp;·&nbsp; 16 fps &nbsp;·&nbsp; 81 帧 &nbsp;·&nbsp; 50 步 &nbsp;·&nbsp; CFG 5</p>
-        <fieldset class="table-target">
-          <legend>剪枝比例</legend>
-          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
-          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
-        </fieldset>
-        <div class="scroll" role="region" aria-label="实验结果表格，可横向滚动" tabindex="0">
-          <table>
-            <caption class="sr-only">原模型和两种剪枝方法的性能及 VBench 得分</caption>
-            <thead>
-              <tr><th scope="col">指标</th><th scope="col">原模型</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">生成耗时（秒）</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
-              <tr><th scope="row">加速比</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
-              <tr><th scope="row">参数减少</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
-              <tr><th scope="row">乘加运算减少</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
-              <tr><th scope="row">文件大小（MB）</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
-              <tr><th scope="row">主体一致性</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
-              <tr><th scope="row">背景一致性</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
-              <tr><th scope="row">运动平滑度</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
-              <tr class="dd"><th scope="row">动态程度</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
-              <tr><th scope="row">美学质量</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
-              <tr><th scope="row">成像质量</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>在一张 NVIDIA H20 上测单条生成耗时，取中位数。文件大小取平均值。参数量统计整个 Transformer，乘加次数（MACs）统计各个块内的线性层和注意力计算。</p>
-        <p>15% 和 25% 是剪枝目标，注意力头按整数个移除。仓库原图中行首的 16% 和 24% 来自<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/scripts/make_figures.py">绘图脚本</a>对乘加运算降幅的四舍五入。</p>
-        <p>每条提示词生成 5 段视频。主体一致性、动态程度和运动平滑度共用 72 条提示词，背景一致性用 86 条，两项画质指标用另外 93 条。每种配置共生成 1,255 段视频。 <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">原始数据</a></p>
-      </details>
-
-      <div class="prose ending">
-        <h2>什么时候按停秒表</h2>
-        <p>这次毕设只试了 Wan 这一个型号。剪到 15%，已经能少等约 50 秒，成像质量还略有上升，可通过运动检测的片子已经少了不少。剪到 25%，连美学评分也掉了约 15%。只凭这六项分数，我还不知道有多少条视频真的拍出了提示词里的动作。</p>
-        <p>要是接着做，我想换个办法计时。从我按下生成键开始，一直等到有一条片子能用，再按停秒表。中间那些看了一眼、叹口气、点“重新生成”的时间，也算进去。</p>
-        <p>假设两个模型同时开跑，每次生成花的时间就按中位数算。剪枝版先交了卷，我一看，熊猫没了，赶紧点了重试。就算我一秒钟都没耽搁，等原模型交卷的时候，第二次生成也只跑了 73 秒，进度条刚过四分之一。</p>
-        <p>当然，原模型也得过同一关。我得亲眼看见那只熊猫跳起来，把球扣进去。</p>
-        <p>还有，篮网得晃两下。</p>
-      </div>
-
 
       <footer class="notes">
         <h2>论文和实验材料</h2>
         <nav aria-label="相关资料">
-          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">原论文 <span>ICLR 2026</span></a>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff <span>ICLR 2026</span></a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video">视频剪枝代码</a>
           <a href="https://huggingface.co/Alrightlone/OBS-Diff-Video">模型权重</a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">实验数据 <span>JSON</span></a>
         </nav>
-        <p>封面为 AI 插画。正文中的画面均取自 <a href="https://github.com/Alrightlone/OBS-Diff-Video/tree/master/figures">OBS-Diff-Video 实验帧图</a>。这 <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/data/demo_prompts.txt">8 条演示提示词</a>与 VBench 的评测集分开。</p>
+        <p><a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/data/demo_prompts.txt">演示提示词</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/motion_scores.json">帧间像素差</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/tree/master/figures">原始采样帧</a> · <a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">动态程度评测代码</a></p>
       </footer>
     </article>
   </main>
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../../index.html#writing">返回博客列表</a>
-      <a href="../index.html" lang="en" hreflang="en">I Saved 73 Seconds and Lost a Panda</a>
+      <a href="../index.html" lang="en" hreflang="en">Training-Free Structured Pruning of Wan2.1</a>
     </div>
   </footer>
 </body>

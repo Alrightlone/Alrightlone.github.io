@@ -731,10 +731,23 @@ strong {
   object-fit: cover;
 }
 
-.essay .publication-image .spot {
-  object-fit: contain;
-  padding: 0.42rem;
-  background: var(--page-warm);
+/* The unpruned frame at 2 s in the OBS-Diff-Video contact sheet. */
+.hummingbird-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 242 / 138;
+  overflow: hidden;
+}
+
+.essay .publication-image .hummingbird-frame img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  width: calc(100% * 1894 / 242);
+  height: calc(100% * 973 / 138);
+  left: calc(-100% * 722 / 242);
+  top: calc(-100% * 131 / 138);
+  transform: none;
 }
 
 .essay time {
