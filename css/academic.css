@@ -731,6 +731,12 @@ strong {
   object-fit: cover;
 }
 
+.essay .publication-image .spot {
+  object-fit: contain;
+  padding: 0.42rem;
+  background: var(--page-warm);
+}
+
 .essay time {
   color: var(--muted);
   font-variant-numeric: tabular-nums;

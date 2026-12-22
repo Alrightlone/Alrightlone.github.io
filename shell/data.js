@@ -39,6 +39,8 @@ window.shellData = (function () {
     ],
 
     writing: [
+      { date: "Dec 2026", title: "I Saved 73 Seconds and Lost a Panda",
+        en: "blog/obs-diff-video/index.html", zh: "blog/obs-diff-video/zh/index.html" },
       { date: "Dec 2026", title: "I Finally Finished the Game I Started in Fifth Grade",
         en: "blog/one-afternoon/index.html", zh: "blog/one-afternoon/zh/index.html" }
     ],
