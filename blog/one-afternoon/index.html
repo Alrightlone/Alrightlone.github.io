@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An Afternoon, an Hour, and 0.68 Seconds · Junhan Zhu</title>
+  <meta name="description" content="In fifth grade, I spent an afternoon making a progress bar move in Free Pascal. Years later, AI helped me finish the game. How much time did that actually save me?">
+  <meta name="author" content="Junhan Zhu">
+  <link rel="canonical" href="https://alrightlone.github.io/blog/one-afternoon/">
+  <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/one-afternoon/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/one-afternoon/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/one-afternoon/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="An Afternoon, an Hour, and 0.68 Seconds">
+  <meta property="og:description" content="In fifth grade, I spent an afternoon making a progress bar move in Free Pascal. Years later, AI helped me finish the game. How much time did that actually save me?">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/one-afternoon/media/after-school.webp">
+  <meta property="og:url" content="https://alrightlone.github.io/blog/one-afternoon/">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="2026-12-23">
+  <link rel="icon" href="../../images/favicon/favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/academic.css">
+  <link rel="stylesheet" href="story.css">
+  <script src="../../js/site.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#article">Skip to article</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-monogram" href="../../index.html" aria-label="Junhan Zhu’s homepage">JZ</a>
+      <a class="back" href="../../index.html#writing">Blogs</a>
+      <nav aria-label="Article language" class="languages">
+        <span lang="en" aria-current="page">English</span> <span aria-hidden="true">/</span> <a href="zh/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme" hidden>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="article" class="site-container">
+    <article>
+      <header class="byline">
+        <h1>An Afternoon, an Hour, and <span>0.68 Seconds</span></h1>
+        <p><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
+      </header>
+      <div class="prose">
+        <p>One summer afternoon in fifth grade, I sat down to make a progress bar move. It took the whole afternoon.</p>
+        <p>I wanted a row of slashes to grow across an empty box, one slash at a time, and stop at, say, 30%.</p>
+        <figure id="swordsman" class="pascal">
+          <div class="panel">
+            <img src="media/pascal.png" alt="My Free Pascal swordsman profile. Green, red, cyan and purple bars show 30% viability, 40% attack damage, 90% skill effects and 10% difficulty." width="650" height="601">
+            <span class="cover" aria-hidden="true"></span>
+            <span class="cover" aria-hidden="true"></span>
+            <span class="cover" aria-hidden="true"></span>
+            <span class="cover" aria-hidden="true"></span>
+          </div>
+          <figcaption>
+            <span>My fifth-grade stats screen, with the animation recreated. <a href="media/pascal.png">Original screenshot</a></span>
+            <button class="replay" type="button" hidden>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 4v5h5"/><path d="M3 9a7 7 0 1 1 1 5"/></svg>Replay
+            </button>
+          </figcaption>
+        </figure>
+        <p>It’s funny what sticks. I spent most of that summer trying to figure out a Free Pascal library whose name I can’t remember anymore. I think it had “Game” in it somewhere. Whenever I got stuck on a bit of syntax, I’d look it up on Baidu Baike or dig through posts on CSDN, then go back to the editor and try it.</p>
+        <p>I do remember how much fun I had changing the colors. I’d tweak a number, run the program and see what color I got. I could spend ages doing that.</p>
+        <p>I knew a little Free Pascal and I wanted to make a game. I’d been inspired by <cite>Honor of Kings</cite>, and the part I wanted was a duel between two heroes. By the time I’d scaled the idea down to something I could build, the two heroes were the letters <b class="hero-x">X</b> and <b class="hero-y">Y</b>.</p>
+        <p>X was a swordsman. His basic attack sent a few dashes flying across the screen toward Y. That was my way of drawing a wave of energy coming off the blade. For his ultimate, I pictured a sword several times his size dropping out of the sky onto Y. I never figured out how to make that happen.</p>
+        <p>Take another look at the <a href="#swordsman">stats</a>. I gave X 40% for attack damage and a very generous 90% for skill effects.</p>
+        <p>I think I was grading the version in my head.</p>
+        <hr>
+        <p>Yesterday I gave an AI coding agent three screenshots from that summer and described the game from memory. I didn’t give it any of the old source code. My instructions for the ultimate, translated pretty much word for word, were “a big sword comes crashing down, blah blah blah, that kind of thing.”</p>
+        <p>About an hour later, I was playing it in my browser. X and Y were still letters. It even greeted me with the same <samp>WELCOME!&nbsp; Coke!</samp></p>
+        <p>This time, I could press <kbd>I</kbd>.</p>
+        <figure class="duel" aria-label="Try the sword strike">
+          <div class="stage">
+            <img src="media/arena.webp" width="1280" height="522" loading="lazy" alt="X and Y on a moonlit terrace. A giant sword falls where Y is standing unless Y jumps back.">
+            <canvas width="1280" height="522" aria-hidden="true" data-sheet="media/sword.webp"></canvas>
+          </div>
+          <figcaption>
+            <div class="actions" hidden>
+              <button type="button" id="cast" aria-keyshortcuts="i"><kbd>I</kbd>Drop the sword</button>
+              <button type="button" id="dodge" aria-keyshortcuts="l" aria-disabled="true"><kbd>L</kbd>Jump back</button>
+              <label>Time to dodge
+                <select id="delay">
+                  <option value="400">0.4 s</option>
+                  <option value="680" selected>0.68 s</option>
+                  <option value="1000">1 s</option>
+                </select>
+              </label>
+            </div>
+            <span class="result" role="status" data-ready="Try it once as X. Then try to save Y." data-alert="The red circle is on Y. Jump now!" data-hit="Hit! Try jumping back before the sword lands." data-safe="Y got away in {time} seconds!">In the remake, X can summon a giant sword. Y has 0.68 seconds to dodge.</span>
+          </figcaption>
+        </figure>
+        <p>By default, Y gets <strong>0.68&nbsp;seconds</strong> between the red circle appearing underfoot and the sword coming down.</p>
+        <p>I used to think about how spectacular that sword would look. Now I’m wondering how long the person playing Y should have to get out of the way. Would 0.4 seconds be unfair? If I gave Y a full second to stroll away, who’d be afraid of X? You can change the timing above and try it for yourself.</p>
+        <hr>
+        <p>Much of my research is about making AI models run faster. To measure a speedup, I can run the same job twice, once with a change and once without it.</p>
+        <p>So how much time did AI save me on this game?</p>
+        <p>If I’d had to set aside another summer to finish it, I probably would have smiled at those three screenshots for a minute and closed the folder.</p>
+        <p>Closing the folder takes about a second.</p>
+        <p>By that measure, AI got me to spend <em>an extra hour</em> on this game.</p>
+        <p>I think that’s one answer to the question of what AI is good for. There are plenty of things I’d gladly give an evening to, but couldn’t give a whole summer. Until yesterday, all I could do was show you a few screenshots. Now I can slide half the keyboard over to you.</p>
+        <p>Would I have saved that afternoon if I’d had AI in fifth grade?</p>
+        <p>I doubt it. I’d have pulled up another chair.</p>
+        <p>“I’ll be X. You be Y.”</p>
+        <p>We could easily have spent the whole afternoon arguing about whether 0.68&nbsp;seconds was fair.</p>
+      </div>
+
+      <figure id="trailer" class="trailer">
+        <figcaption>
+          <h2>That One Strike</h2>
+          <span>XY Duel trailer <span aria-hidden="true">·</span> 1:06</span>
+        </figcaption>
+        <video controls playsinline preload="none" width="1280" height="720" poster="media/poster.webp" aria-label="XY Duel trailer">
+          <source src="media/xy-duel.mp4" type="video/mp4">
+          <track kind="subtitles" label="English" srclang="en" src="media/en.vtt" default>
+          <track kind="captions" label="中文" srclang="zh-CN" src="media/zh.vtt">
+          <a href="media/xy-duel.mp4">Open the film</a>
+        </video>
+        <p class="credit">The three Free Pascal screenshots are mine. The desk scenes are imagined, and the music is an original instrumental called <cite>Readln</cite>. <a href="media/xy-duel.mp4">Open the film</a></p>
+      </figure>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a href="../../index.html#writing">Back to Blogs</a>
+      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">一个下午、一个小时和 0.68 秒</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -718,7 +718,22 @@ strong {
 }
 
 .writing-description {
-  margin-bottom: 0;
+  margin-bottom: 0.5rem;
+}
+
+.essay .publication-image {
+  min-height: auto;
+  padding: 0;
+}
+
+.essay .publication-image img {
+  height: auto;
+  object-fit: cover;
+}
+
+.essay time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .service-description {

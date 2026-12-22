@@ -51,8 +51,11 @@
 
     function labelToggle() {
       var next = currentTheme() === "dark" ? "light" : "dark";
-      toggle.setAttribute("aria-label", "Switch to " + next + " theme");
-      toggle.title = "Switch to " + next + " theme";
+      var label = root.lang === "zh-CN"
+        ? (next === "dark" ? "切换到深色模式" : "切换到浅色模式")
+        : "Switch to " + next + " theme";
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
     }
 
     labelToggle();

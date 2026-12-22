@@ -10,7 +10,7 @@ window.shellData = (function () {
     github: "https://github.com/Alrightlone",
     linkedin: "https://www.linkedin.com/in/junhan-zhu-005313361/",
     x: "https://x.com/Alright_lone",
-    blog: "https://alrightlone.github.io/Lonely-Zone/",
+    blog: "index.html#writing",
     cv: "work/CV_JunhanZhu_8_25.pdf",
     slides: "work/Research.pdf"
   };
@@ -19,7 +19,7 @@ window.shellData = (function () {
     name: "Junhan Zhu",
     nameZh: "诸俊涵",
     email: "zhujunhan@westlake.edu.cn",
-    updated: "2026-12-21",
+    updated: "2026-12-23",
     links: links,
 
     intro:
@@ -36,6 +36,11 @@ window.shellData = (function () {
       "I'm always open to collaborations and discussions. Feel free to reach out at " +
         "[zhujunhan@westlake.edu.cn](mailto:zhujunhan@westlake.edu.cn).",
       "There is also this shell view — try `help`, `tree` or `papers` at the prompt."
+    ],
+
+    writing: [
+      { date: "Dec 2026", title: "An Afternoon, an Hour, and 0.68 Seconds",
+        en: "blog/one-afternoon/index.html", zh: "blog/one-afternoon/zh/index.html" }
     ],
 
     research:

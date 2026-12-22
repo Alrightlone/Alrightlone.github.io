@@ -345,6 +345,7 @@
         ["news [n|all]", "recent updates"],
         ["papers [id]", "publications, or one by id"],
         ["projects", "open-source projects"],
+        ["blog", "personal essays in English and Chinese"],
         ["education", "degrees and exchanges"],
         ["awards", "honors and scholarships"],
         ["services", "reviewing"],
@@ -441,6 +442,12 @@
         card.appendChild(links);
         card.appendChild(el("div", "summary", p.summary));
         out(card);
+      });
+    },
+
+    blog: function () {
+      data.writing.forEach(function (post) {
+        out(post.date + "  **" + post.title + "**  [English](" + post.en + ") / [中文](" + post.zh + ")");
       });
     },
 
@@ -661,6 +668,7 @@
 
   commands.exit = commands.web;
   commands.about = commands.bio;
+  commands.blogs = commands.blog;
 
   /* ---------------- Execution ---------------- */
 
