@@ -32,9 +32,58 @@
 .languages :lang(zh) { letter-spacing: .04em; }
 
 main { padding-block: clamp(1.85rem, 4.5vw, 3.25rem) 3rem; }
-.byline { margin-bottom: clamp(1.15rem, 2.6vw, 1.7rem); }
+.byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 2.4vw, 1.4rem);
+}
+.game-links {
+  display: flex;
+  gap: .65rem;
+}
+.game-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .52rem;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  font-size: .93rem;
+  line-height: 1.2;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--page);
+  box-shadow: 0 2px 0 var(--line);
+  transition: transform 140ms, background-color 140ms, border-color 140ms;
+}
+.game-links .play-link {
+  color: #201a12;
+  background: #ffd266;
+  border-color: #da9f32;
+  box-shadow: inset 0 1px #ffe69d, 0 2px #bd8124;
+}
+.game-links a:hover {
+  color: var(--ink);
+  background: var(--page-warm);
+  border-color: var(--faint);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.game-links .play-link:hover {
+  background: #ffde83;
+  color: #201a12;
+  border-color: #ce8c1c;
+}
+.game-links a:active { transform: translateY(1px); }
 .byline h1 {
-  margin-bottom: .85rem;
+  flex-basis: 100%;
+  margin-bottom: 0;
   font-size: clamp(2.35rem, 5.55vw, 3.65rem);
   line-height: 1.07;
   letter-spacing: -.028em;
@@ -186,6 +235,14 @@ kbd {
 
 @media (max-width: 650px) {
   .site-header__inner { gap: .8rem; }
+  .byline { gap: .85rem; }
+  .game-links { width: 100%; }
+  .game-links a {
+    flex: 1;
+    gap: .45rem;
+    padding-inline: .4rem;
+    font-size: .9rem;
+  }
   .languages { gap: .55rem; }
   .duel figcaption { flex-direction: column; align-items: stretch; }
   .actions button { flex: 1; justify-content: center; padding-inline: .3rem; }
@@ -198,7 +255,7 @@ kbd {
   .prose hr { margin-block: 1.5em; }
 }
 @media print {
-  .replay, .actions, .result, .trailer { display: none; }
+  .replay, .actions, .result, .trailer, .game-links { display: none; }
   .cover { display: none; }
   .prose, :lang(zh) .prose { font-size: 12pt; }
 }
