@@ -13,9 +13,11 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="Training-Free Structured Pruning of Wan2.1">
   <meta property="og:description" content="I extended OBS-Diff to text-to-video generation and evaluated inference speed, image quality and motion at two pruning targets on Wan2.1-T2V-1.3B.">
-  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/hummingbird.webp">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/obs-diff-video-logo.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/obs-diff-video/">
-  <meta property="og:image:alt" content="Hummingbird frames from the original Wan model, OBS-Diff and L1 pruning.">
+  <meta property="og:image:alt" content="OBS-Diff-Video logo. A rabbit prunes a neural connection while the remaining network produces video frames.">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:locale" content="en_US">
   <meta property="article:published_time" content="2026-12-23">
@@ -29,7 +31,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/academic.css">
-  <link rel="stylesheet" href="story.css?v=2">
+  <link rel="stylesheet" href="story.css?v=3">
   <script src="../../js/site.js" defer></script>
   <script src="compare.js?v=2" defer></script>
 </head>
@@ -52,9 +54,32 @@
   <main id="article" class="site-container">
     <article>
       <header class="cover">
-        <p class="kicker" lang="en">OBS-Diff-Video</p>
-        <h1>Training-Free Structured Pruning of Wan2.1</h1>
-        <p class="byline"><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
+        <div class="masthead">
+          <div>
+            <p class="kicker" lang="en">OBS-Diff-Video</p>
+            <h1>Training-Free Structured Pruning of Wan2.1</h1>
+            <p class="byline"><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
+            <nav class="project-links" aria-label="Project resources">
+              <a class="github" href="https://github.com/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
+                <img src="media/github.svg" width="19" height="19" alt="">GitHub
+              </a>
+              <a class="huggingface" href="https://huggingface.co/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
+                <img src="media/huggingface.svg" width="25" height="25" alt="">Hugging Face
+              </a>
+            </nav>
+          </div>
+          <img class="project-logo" src="media/obs-diff-video-logo.webp" width="1536" height="1024" fetchpriority="high" alt="OBS-Diff-Video logo. A rabbit prunes a neural connection while the remaining network produces video frames.">
+        </div>
+        <nav class="checkpoints" id="checkpoints" aria-label="Hugging Face checkpoints">
+          <span class="checkpoint-heading">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></svg>
+            Checkpoints
+          </span>
+          <a href="https://huggingface.co/Alrightlone/OBS-Diff-Video/tree/main/obs_s15" target="_blank" rel="noopener" title="OBS-Diff 15% · obs_s15">OBS-Diff <span>15%</span></a>
+          <a href="https://huggingface.co/Alrightlone/OBS-Diff-Video/tree/main/obs_s25" target="_blank" rel="noopener" title="OBS-Diff 25% · obs_s25">OBS-Diff <span>25%</span></a>
+          <a class="baseline" href="https://huggingface.co/Alrightlone/OBS-Diff-Video/tree/main/l1_s15" target="_blank" rel="noopener" title="L1 15% · l1_s15">L1 <span>15%</span></a>
+          <a class="baseline" href="https://huggingface.co/Alrightlone/OBS-Diff-Video/tree/main/l1_s25" target="_blank" rel="noopener" title="L1 25% · l1_s25">L1 <span>25%</span></a>
+        </nav>
       </header>
 
       <div class="prose opening">
@@ -276,10 +301,11 @@
         <h2>Paper and experiment files</h2>
         <nav aria-label="Research links">
           <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff <span>ICLR 2026</span></a>
-          <a href="https://github.com/Alrightlone/OBS-Diff-Video">Video pruning code</a>
-          <a href="https://huggingface.co/Alrightlone/OBS-Diff-Video">Model weights</a>
+          <a href="https://github.com/Alrightlone/OBS-Diff-Video">GitHub</a>
+          <a href="#checkpoints">All four checkpoints</a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Results <span>JSON</span></a>
         </nav>
+        <p class="load-note">Each checkpoint includes its own <code>prune_spec.json</code>. Initialize the <a href="https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers">Wan2.1 base model</a>, then call <a href="https://github.com/Alrightlone/OBS-Diff-Video#use-the-released-checkpoints"><code>load_pruned_transformer</code></a> with the chosen folder name, for example <code>subfolder="obs_s15"</code>.</p>
         <p><a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/data/demo_prompts.txt">Demo prompts</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/figures/motion_scores.json">Frame differences</a> · <a href="https://github.com/Alrightlone/OBS-Diff-Video/tree/master/figures">Original frame grids</a> · <a href="https://github.com/Vchitect/VBench/blob/master/vbench/dynamic_degree.py#L39-L138">VBench motion test</a></p>
       </footer>
     </article>

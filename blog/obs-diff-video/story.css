@@ -44,30 +44,105 @@ body {
 .languages :lang(zh) { letter-spacing: .04em; }
 
 .cover {
-  max-width: var(--column);
-  margin: clamp(2.1rem, 5vw, 3.8rem) auto 1.75rem;
+  --teal: #096e69;
+  --tint: #e5f6f1;
+  max-width: 818px;
+  margin: clamp(2rem, 4.8vw, 3.2rem) auto 2rem;
 }
+:root[data-theme="dark"] .cover { --teal: #89e5cf; --tint: #16312e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cover { --teal: #89e5cf; --tint: #16312e; }
+}
+.masthead {
+  display: grid;
+  grid-template-columns: 62% 38%;
+  align-items: center;
+}
+.project-logo { width: 100%; height: auto; }
 .kicker {
-  margin: 0 0 .78rem;
-  font: 600 .87rem/1.5 var(--mono);
-  letter-spacing: .05em;
-  color: var(--rust);
+  margin: 0 0 .7rem;
+  font: 600 .9rem/1.5 var(--mono);
+  letter-spacing: .045em;
+  color: var(--teal);
 }
 .cover h1 {
-  font-size: clamp(2.08rem, 4.25vw, 2.87rem);
-  line-height: 1.16;
-  letter-spacing: -.028em;
-  margin: 0 0 1.1rem;
+  font-size: clamp(1.95rem, 4.9vw, 2.76rem);
+  line-height: 1.1;
+  letter-spacing: -.027em;
+  margin: 0 0 .94rem;
 }
 html:lang(zh) .cover h1 {
-  font-size: clamp(1.78rem, 4.1vw, 2.7rem);
+  font-size: clamp(1.65rem, 4.15vw, 2.37rem);
   line-height: 1.32;
-  letter-spacing: -.02em;
+  letter-spacing: -.025em;
   font-weight: 600;
 }
 .cover h1 span { white-space: nowrap; }
 .byline { font-size: .945rem; margin: 0; }
 .byline a { color: var(--ink); font-weight: 550; }
+.project-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem; }
+.project-links a, .checkpoints a, .checkpoint-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  line-height: 1.2;
+  font-size: .92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.project-links a {
+  padding: .55rem 1rem;
+  border-radius: .52rem;
+  min-height: 44px;
+  border: 1px solid #ffffff20;
+  transition: transform 140ms, background-color 140ms;
+}
+.project-links .github { color: #fff; background: #20252b; }
+.project-links .huggingface {
+  color: #3f2d10;
+  background: #ffedb5;
+  border-color: #efd085;
+  padding-left: .69rem;
+  gap: .36rem;
+}
+.project-links .github:hover { background: #363f47; }
+.project-links .huggingface:hover { background: #ffe18d; }
+.project-links a:hover { text-decoration: none; transform: translateY(-1px); }
+.project-links a:active { transform: none; }
+
+.checkpoints {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem;
+  margin-top: 1.68rem;
+  border-block: 1px solid var(--line-strong);
+  padding-block: .68rem;
+  scroll-margin-top: 1rem;
+}
+.checkpoint-heading { font-size: .88rem; color: var(--muted); }
+.checkpoints a {
+  min-height: 39px;
+  padding: 0 .8rem;
+  gap: .31rem;
+  font-size: .9rem;
+  color: var(--teal);
+  border-radius: .37rem;
+}
+.checkpoints a::after {
+  content: "↗";
+  font: 500 .92rem/1 var(--sans);
+  margin-left: .13rem;
+}
+.checkpoints .baseline { color: var(--muted); }
+.checkpoints a:hover, .checkpoints a:focus-visible {
+  background: var(--tint);
+  color: var(--teal);
+  text-decoration: none;
+}
+.checkpoints a span { font-variant-numeric: tabular-nums; }
+.load-note code { font: .9em var(--mono); overflow-wrap: anywhere; }
 
 .prose, .method, .notes, .motion {
   max-width: var(--column);
@@ -364,6 +439,8 @@ tr.dd > * { color: var(--rust); font-weight: 650; }
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
 
 @media (max-width: 760px) {
+  .checkpoints a { padding-inline: .32rem; }
+  .project-links a { font-size: .89rem; padding-inline: .8rem; }
   .label { flex-wrap: wrap; column-gap: .24rem; }
   .change { font-size: .73rem; }
   .label { font-size: .825rem; }
@@ -396,12 +473,7 @@ tr.dd > * { color: var(--rust); font-weight: 650; }
 @media (max-width: 640px) {
   .site-header__inner { gap: .75rem; }
   .languages { gap: .55rem; }
-  .cover { margin: 1.8rem 0 1.28rem; }
-  .kicker { font-size: .788rem; margin-bottom: .6rem; }
-  .cover h1 { font-size: clamp(1.87rem, 7.7vw, 2.5rem); margin-bottom: .83rem; }
-  html:lang(zh) .cover h1 { font-size: clamp(1.38rem, 6.1vw, 2.12rem); }
   .change { display: block; margin-top: .48rem; }
-  .byline { font-size: .845rem; }
   .prose h2 { margin-top: 1.45em; }
   html:lang(zh) .prose h2 { margin-top: 1.65em; }
   .comparison { margin-block: 1.65rem 1.95rem; }
@@ -434,7 +506,32 @@ tr.dd > * { color: var(--rust); font-weight: 650; }
   .site-footer__inner { flex-direction: column; align-items: flex-start; }
 }
 
+@media (max-width: 680px) {
+  .cover { margin: 1.2rem auto 1.7rem; }
+  .masthead { display: flex; flex-direction: column-reverse; text-align: center; gap: .1rem; }
+  .project-logo { width: min(62vw, 230px); }
+  .kicker { font-size: .8rem; margin-bottom: .52rem; }
+  .cover h1 { font-size: clamp(1.67rem, 7.8vw, 2.45rem); margin-bottom: .78rem; }
+  html:lang(zh) .cover h1 { font-size: clamp(1.37rem, 6.2vw, 2rem); }
+  .byline { font-size: .865rem; justify-content: center; }
+  .project-links { justify-content: center; margin-top: 1rem; }
+  .checkpoints {
+    display: grid;
+    max-width: 470px;
+    margin: 1.3rem auto 0;
+    grid-template-columns: repeat(2,1fr);
+    gap: .39rem .55rem;
+    padding-block: .8rem;
+  }
+  .checkpoint-heading { grid-column: span 2; justify-self: start; margin-bottom: .25rem; }
+  .checkpoints a { min-height: 40px; background: var(--tint); }
+  .checkpoints .baseline { background: color-mix(in srgb, var(--muted) 8%, transparent); }
+  .checkpoints a:hover { text-decoration: underline; }
+}
+
 @media print {
+  .project-links, .checkpoints { display: none; }
+  .masthead { display: grid; text-align: left; }
   .cover { margin-top: 0; }
   .cover h1, html:lang(zh) .cover h1 { font-size: 27pt; }
   .prose, html:lang(zh) .prose { font-size: 12pt; }
