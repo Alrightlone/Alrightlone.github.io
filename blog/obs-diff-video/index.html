@@ -31,7 +31,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/academic.css">
-  <link rel="stylesheet" href="story.css?v=3">
+  <link rel="stylesheet" href="story.css?v=4">
   <script src="../../js/site.js" defer></script>
   <script src="compare.js?v=2" defer></script>
 </head>
@@ -142,33 +142,73 @@
       </div>
 
       <figure id="results" class="results">
-        <fieldset class="table-target">
-          <legend>Pruning target</legend>
-          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
-          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
-        </fieldset>
         <div class="scroll" role="region" aria-label="Scrollable experiment results" tabindex="0">
           <table>
-            <caption class="sr-only">Performance and VBench results by pruning method and target</caption>
+            <caption class="sr-only">Performance and VBench results by pruning target and method. Dense is the unpruned model.</caption>
+            <colgroup><col class="rate-col"><col class="method-col"></colgroup>
+            <colgroup span="2" class="efficiency"></colgroup>
+            <colgroup span="2" class="efficiency"></colgroup>
+            <colgroup span="1" class="efficiency"></colgroup>
+            <colgroup><col span="3"><col span="3" class="score-col"></colgroup>
             <thead>
-              <tr><th scope="col">Measure</th><th scope="col">Unpruned</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
+              <tr>
+                <th scope="col" rowspan="2" class="rate">Target</th>
+                <th scope="col" rowspan="2" class="model">Method</th>
+                <th scope="colgroup" colspan="2">Inference</th>
+                <th scope="colgroup" colspan="2">Model compression</th>
+                <th scope="col" rowspan="2">File size<br>(MB)</th>
+                <th scope="colgroup" colspan="6"><span>VBench</span></th>
+              </tr>
+              <tr>
+                <th scope="col">Time<br>(s)</th>
+                <th scope="col">Speedup</th>
+                <th scope="col">Params<br>reduced</th>
+                <th scope="col">MACs<br>reduced</th>
+                <th scope="col">Subject<br>consistency</th>
+                <th scope="col">Background<br>consistency</th>
+                <th scope="col">Motion<br>smoothness</th>
+                <th scope="col" class="dd">Dynamic<br>degree</th>
+                <th scope="col">Aesthetic<br>quality</th>
+                <th scope="col">Imaging<br>quality</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Generation (s)</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
-              <tr><th scope="row">Speedup</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
-              <tr><th scope="row">Parameters cut</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
-              <tr><th scope="row">Block MACs cut</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
-              <tr><th scope="row">File size (MB)</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
-              <tr><th scope="row">Subject consistency</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
-              <tr><th scope="row">Background consistency</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
-              <tr><th scope="row">Motion smoothness</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
-              <tr class="dd"><th scope="row">Dynamic degree</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
-              <tr><th scope="row">Aesthetic quality</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
-              <tr><th scope="row">Imaging quality</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
+              <tr>
+                <th scope="rowgroup" class="rate">0%</th>
+                <th scope="row" class="model">Dense</th>
+                <td>341.7</td><td>1.00×</td><td>0.0%</td><td>0.0%</td><td>0.83</td>
+                <td>0.9445</td><td>0.9647</td><td>0.9808</td><td class="dd">0.6222</td><td>0.6135</td><td>0.6819</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" class="rate" rowspan="2">15%</th>
+                <th scope="row" class="model">L1</th>
+                <td>291.9</td><td>1.17×</td><td>12.1%</td><td>15.5%</td><td>3.96</td>
+                <td>0.9000</td><td>0.9675</td><td>0.9417</td><td class="dd">0.9222</td><td>0.2695</td><td>0.4592</td>
+              </tr>
+              <tr class="obs">
+                <th scope="row" class="model">OBS-Diff</th>
+                <td>291.9</td><td>1.17×</td><td>12.1%</td><td>15.5%</td><td>0.68</td>
+                <td>0.9617</td><td>0.9749</td><td>0.9885</td><td class="dd">0.3861</td><td>0.5727</td><td>0.6889</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" class="rate" rowspan="2">25%</th>
+                <th scope="row" class="model">L1</th>
+                <td>268.9</td><td>1.27×</td><td>19.5%</td><td>23.8%</td><td>3.99</td>
+                <td>0.9108</td><td>0.9554</td><td>0.9273</td><td class="dd">1.0000</td><td>0.2413</td><td>0.5411</td>
+              </tr>
+              <tr class="obs">
+                <th scope="row" class="model">OBS-Diff</th>
+                <td>268.8</td><td>1.27×</td><td>19.5%</td><td>23.8%</td><td>0.66</td>
+                <td>0.9621</td><td>0.9786</td><td>0.9913</td><td class="dd">0.3417</td><td>0.5230</td><td>0.6808</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <figcaption>Median generation time on one GPU and mean file size per clip. Parameter counts cover the full transformer. MACs include linear layers and attention in its 30 blocks. Column headings give target pruning ratios. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Raw data</a></figcaption>
+        <figcaption><span class="scroll-hint" aria-hidden="true">↔ Scroll horizontally for more metrics</span>Dense is the unpruned model. Time is the median per clip on one GPU. File size is the mean per clip. Parameter counts cover the full transformer. MACs include linear layers and attention in its 30 blocks. <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Raw data</a></figcaption>
       </figure>
 
       <div class="prose">

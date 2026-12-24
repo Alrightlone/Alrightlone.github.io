@@ -31,7 +31,7 @@
     })();
   </script>
   <link rel="stylesheet" href="../../../css/academic.css">
-  <link rel="stylesheet" href="../story.css?v=3">
+  <link rel="stylesheet" href="../story.css?v=4">
   <script src="../../../js/site.js" defer></script>
   <script src="../compare.js?v=2" defer></script>
 </head>
@@ -142,33 +142,73 @@
       </div>
 
       <figure id="results" class="results">
-        <fieldset class="table-target">
-          <legend>剪枝比例</legend>
-          <label><input type="radio" name="columns" value="15"><span>15%</span></label>
-          <label><input type="radio" name="columns" value="25" checked><span>25%</span></label>
-        </fieldset>
         <div class="scroll" role="region" aria-label="实验结果表格，可横向滚动" tabindex="0">
           <table>
-            <caption class="sr-only">原模型和两种剪枝方法的性能及 VBench 得分</caption>
+            <caption class="sr-only">不同目标剪枝率下的推理效率、模型压缩和 VBench 得分，Dense 为未剪枝模型</caption>
+            <colgroup><col class="rate-col"><col class="method-col"></colgroup>
+            <colgroup span="2" class="efficiency"></colgroup>
+            <colgroup span="2" class="efficiency"></colgroup>
+            <colgroup span="1" class="efficiency"></colgroup>
+            <colgroup><col span="3"><col span="3" class="score-col"></colgroup>
             <thead>
-              <tr><th scope="col">指标</th><th scope="col">原模型</th><th scope="col">OBS-Diff<br>15%</th><th scope="col">OBS-Diff<br>25%</th><th scope="col">L1<br>15%</th><th scope="col">L1<br>25%</th></tr>
+              <tr>
+                <th scope="col" rowspan="2" class="rate">剪枝率</th>
+                <th scope="col" rowspan="2" class="model">方法</th>
+                <th scope="colgroup" colspan="2">推理效率</th>
+                <th scope="colgroup" colspan="2">模型压缩</th>
+                <th scope="col" rowspan="2">视频大小<br>（MB）</th>
+                <th scope="colgroup" colspan="6"><span>VBench 评测</span></th>
+              </tr>
+              <tr>
+                <th scope="col">生成耗时<br>（秒）</th>
+                <th scope="col">加速比</th>
+                <th scope="col">参数量<br>减少</th>
+                <th scope="col">乘加运算<br>减少</th>
+                <th scope="col">主体<br>一致性</th>
+                <th scope="col">背景<br>一致性</th>
+                <th scope="col">运动<br>平滑度</th>
+                <th scope="col" class="dd">动态<br>程度</th>
+                <th scope="col">美学<br>质量</th>
+                <th scope="col">成像<br>质量</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">生成耗时（秒）</th><td>341.7</td><td>291.9</td><td>268.8</td><td>291.9</td><td>268.9</td></tr>
-              <tr><th scope="row">加速比</th><td>1.00×</td><td>1.17×</td><td>1.27×</td><td>1.17×</td><td>1.27×</td></tr>
-              <tr><th scope="row">参数减少</th><td>0.0%</td><td>12.1%</td><td>19.5%</td><td>12.1%</td><td>19.5%</td></tr>
-              <tr><th scope="row">乘加运算减少</th><td>0.0%</td><td>15.5%</td><td>23.8%</td><td>15.5%</td><td>23.8%</td></tr>
-              <tr><th scope="row">文件大小（MB）</th><td>0.83</td><td>0.68</td><td>0.66</td><td>3.96</td><td>3.99</td></tr>
-              <tr><th scope="row">主体一致性</th><td>0.9445</td><td>0.9617</td><td>0.9621</td><td>0.9000</td><td>0.9108</td></tr>
-              <tr><th scope="row">背景一致性</th><td>0.9647</td><td>0.9749</td><td>0.9786</td><td>0.9675</td><td>0.9554</td></tr>
-              <tr><th scope="row">运动平滑度</th><td>0.9808</td><td>0.9885</td><td>0.9913</td><td>0.9417</td><td>0.9273</td></tr>
-              <tr class="dd"><th scope="row">动态程度</th><td>0.6222</td><td>0.3861</td><td>0.3417</td><td>0.9222</td><td>1.0000</td></tr>
-              <tr><th scope="row">美学质量</th><td>0.6135</td><td>0.5727</td><td>0.5230</td><td>0.2695</td><td>0.2413</td></tr>
-              <tr><th scope="row">成像质量</th><td>0.6819</td><td>0.6889</td><td>0.6808</td><td>0.4592</td><td>0.5411</td></tr>
+              <tr>
+                <th scope="rowgroup" class="rate">0%</th>
+                <th scope="row" class="model">Dense</th>
+                <td>341.7</td><td>1.00×</td><td>0.0%</td><td>0.0%</td><td>0.83</td>
+                <td>0.9445</td><td>0.9647</td><td>0.9808</td><td class="dd">0.6222</td><td>0.6135</td><td>0.6819</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" class="rate" rowspan="2">15%</th>
+                <th scope="row" class="model">L1</th>
+                <td>291.9</td><td>1.17×</td><td>12.1%</td><td>15.5%</td><td>3.96</td>
+                <td>0.9000</td><td>0.9675</td><td>0.9417</td><td class="dd">0.9222</td><td>0.2695</td><td>0.4592</td>
+              </tr>
+              <tr class="obs">
+                <th scope="row" class="model">OBS-Diff</th>
+                <td>291.9</td><td>1.17×</td><td>12.1%</td><td>15.5%</td><td>0.68</td>
+                <td>0.9617</td><td>0.9749</td><td>0.9885</td><td class="dd">0.3861</td><td>0.5727</td><td>0.6889</td>
+              </tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" class="rate" rowspan="2">25%</th>
+                <th scope="row" class="model">L1</th>
+                <td>268.9</td><td>1.27×</td><td>19.5%</td><td>23.8%</td><td>3.99</td>
+                <td>0.9108</td><td>0.9554</td><td>0.9273</td><td class="dd">1.0000</td><td>0.2413</td><td>0.5411</td>
+              </tr>
+              <tr class="obs">
+                <th scope="row" class="model">OBS-Diff</th>
+                <td>268.8</td><td>1.27×</td><td>19.5%</td><td>23.8%</td><td>0.66</td>
+                <td>0.9621</td><td>0.9786</td><td>0.9913</td><td class="dd">0.3417</td><td>0.5230</td><td>0.6808</td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <figcaption>生成耗时为单条视频的中位数，文件大小为平均值。参数量统计整个 Transformer，乘加运算量（MACs）统计 30 个块内的线性层和注意力运算。<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">原始数据</a></figcaption>
+        <figcaption><span class="scroll-hint" aria-hidden="true">↔ 横向滑动查看更多指标</span>Dense 为未剪枝的原模型。生成耗时取中位数，视频大小取平均值。参数量统计整个 Transformer，乘加运算量（MACs）统计 30 个块内的线性层和注意力运算。<a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">原始数据</a></figcaption>
       </figure>
 
       <div class="prose">
