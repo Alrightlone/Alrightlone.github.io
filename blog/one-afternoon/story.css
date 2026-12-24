@@ -128,6 +128,8 @@ button { font: inherit; touch-action: manipulation; }
 }
 .replay:hover { color: var(--link-hover); }
 
+.hero-select img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.hero-select figcaption a { white-space: nowrap; }
 .stage { aspect-ratio: 1280/522; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .duel figcaption { align-items: center; flex-wrap: wrap; gap: .65rem 1rem; }
