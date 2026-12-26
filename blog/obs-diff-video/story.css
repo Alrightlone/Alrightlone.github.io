@@ -43,15 +43,17 @@ body {
 .languages [aria-current] { font-weight: 650; color: var(--ink); }
 .languages :lang(zh) { letter-spacing: .04em; }
 
-.cover {
+.cover, .citation {
   --teal: #096e69;
   --tint: #e5f6f1;
+}
+:root[data-theme="dark"] :is(.cover, .citation) { --teal: #89e5cf; --tint: #16312e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.cover, .citation) { --teal: #89e5cf; --tint: #16312e; }
+}
+.cover {
   max-width: 818px;
   margin: clamp(2rem, 4.8vw, 3.2rem) auto 2rem;
-}
-:root[data-theme="dark"] .cover { --teal: #89e5cf; --tint: #16312e; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cover { --teal: #89e5cf; --tint: #16312e; }
 }
 .masthead {
   display: grid;
@@ -60,13 +62,14 @@ body {
 }
 .project-logo { width: 100%; height: auto; }
 .kicker {
+  display: block;
   margin: 0 0 .7rem;
   font: 600 .9rem/1.5 var(--mono);
   letter-spacing: .045em;
   color: var(--teal);
 }
 .cover h1 {
-  font-size: clamp(1.95rem, 4.9vw, 2.76rem);
+  font-size: clamp(1.88rem, 4.55vw, 2.55rem);
   line-height: 1.1;
   letter-spacing: -.027em;
   margin: 0 0 .94rem;
@@ -108,6 +111,12 @@ html:lang(zh) .cover h1 {
 }
 .project-links .github:hover { background: #363f47; }
 .project-links .huggingface:hover { background: #ffe18d; }
+.project-links .cite-link {
+  color: var(--teal);
+  background: var(--tint);
+  border-color: color-mix(in srgb, var(--teal) 26%, transparent);
+}
+.project-links .cite-link:hover { border-color: var(--teal); }
 .project-links a:hover { text-decoration: none; transform: translateY(-1px); }
 .project-links a:active { transform: none; }
 
@@ -144,7 +153,7 @@ html:lang(zh) .cover h1 {
 .checkpoints a span { font-variant-numeric: tabular-nums; }
 .load-note code { font: .9em var(--mono); overflow-wrap: anywhere; }
 
-.prose, .method, .notes, .motion {
+.prose, .method, .notes, .motion, .citation {
   max-width: var(--column);
   margin-inline: auto;
 }
@@ -158,6 +167,7 @@ html:lang(zh) .prose {
   line-break: strict;
 }
 .prose p { margin-bottom: 1em; }
+.opening strong { white-space: nowrap; }
 .prose p:last-child { margin-bottom: 0; }
 .prose h2 {
   font: 500 clamp(1.61rem, 3vw, 2.04rem)/1.2 var(--display);
@@ -490,6 +500,53 @@ details strong { color: var(--ink); }
   html:lang(zh) .results .model { box-shadow: none; }
 }
 
+.citation {
+  margin-top: 2.7rem;
+  break-inside: avoid;
+  scroll-margin-top: 1rem;
+}
+.citation h2 { margin-bottom: .56rem; }
+.citation p { font-size: .97rem; line-height: 1.65; color: var(--muted); }
+.bib-panel {
+  background: var(--stock);
+  border: 1px solid var(--line-strong);
+  border-radius: .6rem;
+}
+.bib-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .2rem .92rem;
+  padding: .36rem .7rem .36rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: .875rem;
+}
+.bib-toolbar > span { margin-right: auto; font: 600 .85rem var(--mono); }
+.bib-toolbar a, .copy-bib:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font: inherit;
+  font-weight: 600;
+  min-height: 38px;
+  color: var(--teal);
+}
+.copy-bib {
+  background: var(--tint);
+  cursor: pointer;
+  padding: .4rem .76rem;
+  border-radius: .4rem;
+  border: 0;
+}
+.copy-bib:hover { box-shadow: inset 0 0 0 1px var(--teal); }
+.bib-panel pre {
+  margin: 0;
+  padding: 1rem;
+  font: .814rem/1.72 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bib-panel code { font: inherit; }
 .notes {
   margin-block: 3.2rem;
   border-top: 1px solid var(--line-strong);
@@ -511,6 +568,8 @@ details strong { color: var(--ink); }
   .label span { font-size: .825rem; }
 }
 @media (max-width: 640px) {
+  .bib-toolbar { font-size: .81rem; gap: .35rem .65rem; padding-inline: .72rem; }
+  .bib-panel pre { padding: .8rem; font-size: .75rem; }
   .site-header__inner { gap: .75rem; }
   .languages { gap: .55rem; }
   .change { display: block; margin-top: .48rem; }
@@ -566,7 +625,21 @@ details strong { color: var(--ink); }
   .checkpoints a:hover { text-decoration: underline; }
 }
 
+@media (max-width: 425px) {
+  .project-links { gap: .4rem; }
+  .project-links a { padding-inline: .5rem; font-size: .82rem; gap: .3rem; }
+  .bib-toolbar > span { display: none; }
+  .bib-toolbar { justify-content: space-between; }
+}
+@media (max-width: 365px) {
+  .project-links .cite-link svg { display: none; }
+  .project-links a { padding-inline: .34rem; font-size: .78rem; }
+  .project-links .huggingface img { width: 22px; height: 22px; }
+}
+
 @media print {
+  .bib-toolbar { display: none; }
+  .bib-panel { background: white; color: #111; }
   .project-links, .checkpoints { display: none; }
   .masthead { display: grid; text-align: left; }
   .cover { margin-top: 0; }

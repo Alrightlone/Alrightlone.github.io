@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Training-Free Structured Pruning of Wan2.1 · Junhan Zhu</title>
-  <meta name="description" content="I extended OBS-Diff to text-to-video generation and evaluated inference speed, image quality and motion at two pruning targets on Wan2.1-T2V-1.3B.">
+  <title>OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models · Junhan Zhu</title>
+  <meta name="description" content="OBS-Diff-Video applies training-free, one-shot structured pruning to Wan2.1-T2V-1.3B. I compare inference speed, image quality and motion against L1 pruning.">
   <meta name="author" content="Junhan Zhu">
+  <meta name="citation_title" content="OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models">
+  <meta name="citation_author" content="Junhan Zhu">
+  <meta name="citation_publication_date" content="2026/12/23">
+  <meta name="citation_fulltext_html_url" content="https://alrightlone.github.io/blog/obs-diff-video/">
+  <link rel="alternate" type="application/x-bibtex" title="OBS-Diff-Video BibTeX" href="obs-diff-video.bib">
   <link rel="canonical" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Training-Free Structured Pruning of Wan2.1">
-  <meta property="og:description" content="I extended OBS-Diff to text-to-video generation and evaluated inference speed, image quality and motion at two pruning targets on Wan2.1-T2V-1.3B.">
+  <meta property="og:title" content="OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models">
+  <meta property="og:description" content="OBS-Diff-Video applies training-free, one-shot structured pruning to Wan2.1-T2V-1.3B. I compare inference speed, image quality and motion against L1 pruning.">
   <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/obs-diff-video-logo.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/obs-diff-video/">
   <meta property="og:image:alt" content="OBS-Diff-Video logo. A rabbit prunes a neural connection while the remaining network produces video frames.">
@@ -31,9 +36,10 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/academic.css">
-  <link rel="stylesheet" href="story.css?v=4">
+  <link rel="stylesheet" href="story.css?v=5">
   <script src="../../js/site.js" defer></script>
   <script src="compare.js?v=2" defer></script>
+  <script src="citation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#article">Skip to article</a>
@@ -56,8 +62,7 @@
       <header class="cover">
         <div class="masthead">
           <div>
-            <p class="kicker" lang="en">OBS-Diff-Video</p>
-            <h1>Training-Free Structured Pruning of Wan2.1</h1>
+            <h1><span class="kicker">OBS-Diff-Video<span class="sr-only">:</span></span> One-Shot Structured Pruning of Video Diffusion Models</h1>
             <p class="byline"><a rel="author" href="../../index.html">Junhan Zhu</a><span aria-hidden="true">·</span><time datetime="2026-12-23">December 23, 2026</time></p>
             <nav class="project-links" aria-label="Project resources">
               <a class="github" href="https://github.com/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
@@ -65,6 +70,10 @@
               </a>
               <a class="huggingface" href="https://huggingface.co/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
                 <img src="media/huggingface.svg" width="25" height="25" alt="">Hugging Face
+              </a>
+              <a class="cite-link" href="#citation">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
+                BibTeX
               </a>
             </nav>
           </div>
@@ -83,7 +92,7 @@
       </header>
 
       <div class="prose opening">
-        <p>In <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a> (ICLR 2026), we studied one-shot pruning for text-to-image diffusion models. For my undergraduate thesis, I extended the method to <strong>Wan2.1-T2V-1.3B</strong>. I measured the effect of pruning on inference time, image quality and motion without fine-tuning the video model.</p>
+        <p>I developed <strong>OBS-Diff-Video</strong> for my undergraduate thesis to study one-shot structured pruning in text-to-video diffusion models. Building on our work on text-to-image pruning in <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a> (ICLR 2026), I applied the method to <strong>Wan2.1-T2V-1.3B</strong> and measured inference time, image quality and motion without fine-tuning.</p>
         <p>At pruning targets of 15% and 25%, OBS-Diff achieved <strong>1.17× and 1.27× speedups</strong>, respectively. Imaging quality stayed close to the original model in both cases, while VBench dynamic degree fell by 38% and 45%.</p>
       </div>
 
@@ -337,10 +346,36 @@
         <p>I tested only Wan2.1-T2V-1.3B. None of the six metrics directly evaluates whether a requested action occurs, so the frequency of these failures across the full evaluation set remains unknown.</p>
       </div>
 
+      <section class="citation" id="citation" aria-labelledby="citation-title" tabindex="-1">
+        <h2 id="citation-title">Cite this article</h2>
+        <p>If you use the OBS-Diff-Video code, checkpoints or evaluation results, please cite this article.</p>
+        <div class="bib-panel">
+          <div class="bib-toolbar">
+            <span lang="en">BibTeX</span>
+            <a href="obs-diff-video.bib" download="obs-diff-video.bib">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              Download .bib
+            </a>
+            <button type="button" class="copy-bib" hidden data-copied="Copied" data-manual="Text selected. Copy manually.">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+              <span aria-live="polite">Copy BibTeX</span>
+            </button>
+          </div>
+          <pre><code id="bibtex" lang="en">@misc{zhu2026obsdiffvideo,
+  author       = {Zhu, Junhan},
+  title        = {{OBS-Diff-Video}: One-Shot Structured Pruning of Video Diffusion Models},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Junhan Zhu's Blog},
+  url          = {https://alrightlone.github.io/blog/obs-diff-video/}
+}</code></pre>
+        </div>
+      </section>
+
       <footer class="notes">
-        <h2>Paper and experiment files</h2>
+        <h2>Related work and experiment files</h2>
         <nav aria-label="Research links">
-          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff <span>ICLR 2026</span></a>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">Original method · OBS-Diff <span>ICLR 2026</span></a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video">GitHub</a>
           <a href="#checkpoints">All four checkpoints</a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">Results <span>JSON</span></a>
@@ -353,7 +388,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../index.html#writing">All posts</a>
-      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">Wan2.1 的免训练结构化剪枝</a>
+      <a href="zh/index.html" lang="zh-CN" hreflang="zh-CN">OBS-Diff-Video：视频扩散模型的一次性结构化剪枝</a>
     </div>
   </footer>
 </body>

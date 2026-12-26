@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wan2.1 的免训练结构化剪枝 · 诸俊涵</title>
-  <meta name="description" content="将 OBS-Diff 从文生图扩展到文生视频，在 Wan2.1-T2V-1.3B 上比较 15% 和 25% 结构化剪枝对推理速度、画面质量和运动表现的影响。">
+  <title>OBS-Diff-Video：视频扩散模型的一次性结构化剪枝 · 诸俊涵</title>
+  <meta name="description" content="OBS-Diff-Video 在 Wan2.1-T2V-1.3B 上实现免训练的一次性结构化剪枝，并与 L1 剪枝对比推理速度、成像质量和运动表现。">
   <meta name="author" content="Junhan Zhu">
+  <meta name="citation_title" content="OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models">
+  <meta name="citation_author" content="Junhan Zhu">
+  <meta name="citation_publication_date" content="2026/12/23">
+  <meta name="citation_fulltext_html_url" content="https://alrightlone.github.io/blog/obs-diff-video/">
+  <link rel="alternate" type="application/x-bibtex" title="OBS-Diff-Video BibTeX" href="../obs-diff-video.bib">
   <link rel="canonical" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/obs-diff-video/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Wan2.1 的免训练结构化剪枝">
-  <meta property="og:description" content="将 OBS-Diff 从文生图扩展到文生视频，在 Wan2.1-T2V-1.3B 上比较 15% 和 25% 结构化剪枝对推理速度、画面质量和运动表现的影响。">
+  <meta property="og:title" content="OBS-Diff-Video：视频扩散模型的一次性结构化剪枝">
+  <meta property="og:description" content="OBS-Diff-Video 在 Wan2.1-T2V-1.3B 上实现免训练的一次性结构化剪枝，并与 L1 剪枝对比推理速度、成像质量和运动表现。">
   <meta property="og:image" content="https://alrightlone.github.io/blog/obs-diff-video/media/obs-diff-video-logo.webp">
   <meta property="og:url" content="https://alrightlone.github.io/blog/obs-diff-video/zh/">
   <meta property="og:image:alt" content="OBS-Diff-Video 标志。兔子剪断一个神经元的连接，剩余网络生成一组视频帧。">
@@ -31,9 +36,10 @@
     })();
   </script>
   <link rel="stylesheet" href="../../../css/academic.css">
-  <link rel="stylesheet" href="../story.css?v=4">
+  <link rel="stylesheet" href="../story.css?v=5">
   <script src="../../../js/site.js" defer></script>
   <script src="../compare.js?v=2" defer></script>
+  <script src="../citation.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#article">跳到正文</a>
@@ -56,8 +62,7 @@
       <header class="cover">
         <div class="masthead">
           <div>
-            <p class="kicker" lang="en">OBS-Diff-Video</p>
-            <h1><span lang="en">Wan2.1</span> 的免训练结构化剪枝</h1>
+            <h1><span class="kicker" lang="en">OBS-Diff-Video<span class="sr-only">：</span></span><span>视频扩散模型的</span><span>一次性结构化剪枝</span></h1>
             <p class="byline"><a rel="author" href="../../../index.html">诸俊涵</a><span aria-hidden="true">·</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
             <nav class="project-links" aria-label="项目资源">
               <a class="github" href="https://github.com/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
@@ -65,6 +70,10 @@
               </a>
               <a class="huggingface" href="https://huggingface.co/Alrightlone/OBS-Diff-Video" target="_blank" rel="noopener">
                 <img src="../media/huggingface.svg" width="25" height="25" alt="">Hugging Face
+              </a>
+              <a class="cite-link" href="#citation">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
+                BibTeX
               </a>
             </nav>
           </div>
@@ -83,7 +92,7 @@
       </header>
 
       <div class="prose opening">
-        <p>在之前的工作 <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a>（ICLR 2026）中，我们提出了针对文生图扩散模型的免训练一次性剪枝方法。我的本科毕业设计将这套方法扩展到文生视频模型 <strong>Wan2.1-T2V-1.3B</strong>，评估剪枝对推理速度、画面质量和运动表现的影响。</p>
+        <p>我在本科毕业设计中开发了 <strong>OBS-Diff-Video</strong>，研究如何在不微调的情况下对文生视频模型做一次性结构化剪枝。这项工作基于我们此前为文生图模型提出的 <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff</a>（ICLR 2026）。我在 <strong>Wan2.1-T2V-1.3B</strong> 上评估了剪枝对推理速度、画面质量和运动表现的影响。</p>
         <p>目标剪枝率为 15% 和 25% 时，OBS-Diff 分别实现了 <strong>1.17× 和 1.27× 的推理加速</strong>。两组的成像质量得分都接近原模型，但 VBench 动态程度分别下降了 38% 和 45%。</p>
       </div>
 
@@ -337,10 +346,36 @@
         <p>目前只测试了 Wan2.1-T2V-1.3B。六项指标都没有直接衡量提示词中的动作是否完成，因此还无法量化这类偏差在整个评测集中的发生率。</p>
       </div>
 
+      <section class="citation" id="citation" aria-labelledby="citation-title" tabindex="-1">
+        <h2 id="citation-title">引用本文</h2>
+        <p>如果你使用了 OBS-Diff-Video 的代码、模型权重或实验结果，请引用这篇文章。</p>
+        <div class="bib-panel">
+          <div class="bib-toolbar">
+            <span lang="en">BibTeX</span>
+            <a href="../obs-diff-video.bib" download="obs-diff-video.bib">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+              下载 .bib
+            </a>
+            <button type="button" class="copy-bib" hidden data-copied="已复制" data-manual="已选中，请手动复制">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+              <span aria-live="polite">复制 BibTeX</span>
+            </button>
+          </div>
+          <pre><code id="bibtex" lang="en">@misc{zhu2026obsdiffvideo,
+  author       = {Zhu, Junhan},
+  title        = {{OBS-Diff-Video}: One-Shot Structured Pruning of Video Diffusion Models},
+  year         = {2026},
+  month        = dec,
+  howpublished = {Junhan Zhu's Blog},
+  url          = {https://alrightlone.github.io/blog/obs-diff-video/}
+}</code></pre>
+        </div>
+      </section>
+
       <footer class="notes">
-        <h2>论文和实验材料</h2>
+        <h2>相关工作与实验材料</h2>
         <nav aria-label="相关资料">
-          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">OBS-Diff <span>ICLR 2026</span></a>
+          <a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/e97ec4608c50fd656cd644660ac7d598-Abstract-Conference.html">原方法 · OBS-Diff <span>ICLR 2026</span></a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video">GitHub 代码</a>
           <a href="#checkpoints">四组模型权重</a>
           <a href="https://github.com/Alrightlone/OBS-Diff-Video/blob/c9bcc7c7d125244e1a5a6eac9ea292886b65e9a7/docs/results.json">实验数据 <span>JSON</span></a>
@@ -353,7 +388,7 @@
   <footer class="site-footer">
     <div class="site-footer__inner">
       <a href="../../../index.html#writing">返回博客列表</a>
-      <a href="../index.html" lang="en" hreflang="en">Training-Free Structured Pruning of Wan2.1</a>
+      <a href="../index.html" lang="en" hreflang="en">OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models</a>
     </div>
   </footer>
 </body>
