@@ -41,8 +41,7 @@
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
 }
-.tools[hidden],
-[data-topic][hidden] { display: none; }
+.tools[hidden], .views[hidden], .stories[hidden], [data-topic][hidden] { display: none; }
 .tools button {
   padding: 0;
   border: 0;
@@ -60,6 +59,11 @@
   position: relative;
   padding: 1rem 0 .92rem;
   font-weight: 540;
+}
+.topics [data-filter="games"] {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
 }
 .topics [aria-pressed="true"] { font-weight: 650; }
 .topics [aria-pressed="true"]::after {
@@ -157,7 +161,7 @@
 @media (hover: hover) {
   .stories article:hover img { transform: scale(1.035); }
 }
-.stories.grid {
+.stories.grid:not([hidden]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
@@ -176,6 +180,82 @@
 .stories.grid article[hidden] { display: none; }
 .grid .illustration { aspect-ratio: 16 / 9; }
 .grid h2 { font-size: 1.65rem; }
+
+.games {
+  scroll-margin-top: 4.5rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.games:has(+ .archive[hidden]) { border-bottom: 0; }
+.games h2 {
+  margin-bottom: .4rem;
+  font: 600 1.85rem/1.2 var(--display);
+}
+.games-intro, .game p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.games-intro { margin-bottom: 1.35rem; }
+.game-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+.game { position: relative; }
+.game img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--page-warm);
+}
+.game h3 {
+  margin: 1rem 0 .55rem;
+  font: 600 1.6rem/1.3 var(--display);
+}
+.game h3:lang(zh) { font-size: 1.4rem; }
+.game h3 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  color: inherit;
+  text-decoration: none;
+}
+.game h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 5.2rem;
+  min-height: 2.15rem;
+  padding: .4rem .85rem;
+  border: 1px solid #d79a2d;
+  border-radius: 8px;
+  background: #ffd266;
+  color: #261a05;
+  box-shadow: inset 0 1px #ffe69d, 0 2px #bb8222;
+  font: 650 .89rem/1.3 var(--sans);
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: transform .15s, background-color .15s;
+}
+.game a:is(:hover, :focus-visible) .play {
+  transform: translateY(-2px);
+  background: #ffdf85;
+}
+.game a:active .play {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+.game p { font-size: .955rem; margin: 0; }
 
 .archive { padding: 2rem 0 3rem; }
 .archive h2 {
@@ -222,9 +302,16 @@
   .stories:not(.grid) .meta, .excerpt { grid-column: 1 / -1; margin: 0; }
   .stories h2, .stories h2:lang(zh) { font-size: clamp(1.21rem, 4.8vw, 1.55rem); }
   .excerpt { font-size: .93rem; }
-  .stories.grid { grid-template-columns: 1fr; gap: 2rem; padding-block: 1.5rem; }
+  .stories.grid:not([hidden]) { grid-template-columns: 1fr; gap: 2rem; padding-block: 1.5rem; }
   .stories.grid article { gap: .85rem; }
   .grid h2 { font-size: 1.5rem; }
+  .topics { gap: clamp(.7rem, 3.7vw, 1.25rem); }
+  .topics [data-filter="games"] { gap: .25rem; }
+  .games { padding-block: 1.5rem; }
+  .games h2 { font-size: 1.55rem; }
+  .games-intro, .game p { font-size: .93rem; }
+  .game-shelf { grid-template-columns: 1fr; gap: 1.7rem; }
+  .game h3 { margin-top: .75rem; font-size: 1.4rem; }
   .archive { padding: 1.5rem 0 2rem; }
   .archive h2 { font-size: 1.3rem; margin: 0; }
   .archive a { grid-template-columns: 1fr auto; gap: .25rem 1rem; font-size: .975rem; }
@@ -233,11 +320,12 @@
 @media (max-width: 370px) {
   .author { font-size: 1rem; }
   .languages { font-size: .82rem; }
-  .topics { gap: .75rem; }
+  .topics { gap: .65rem; }
+  .topics [data-filter="games"] svg { display: none; }
   .views { gap: 0; }
   .topics button { font-size: .85rem; }
 }
 @media print {
   .tools { display: none; }
-  .stories article { break-inside: avoid; }
+  .stories article, .game { break-inside: avoid; }
 }

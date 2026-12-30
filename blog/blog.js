@@ -6,7 +6,11 @@
   var posts = document.querySelectorAll("[data-topic]");
   var stories = document.querySelector(".stories");
   var filters = tools.querySelectorAll("[data-filter]");
-  var views = tools.querySelectorAll("[data-view]");
+  var viewControls = tools.querySelector(".views");
+  var views = viewControls.querySelectorAll("[data-view]");
+  var archive = document.querySelector(".archive");
+  var language = document.querySelector(".languages a");
+  var gamesButton = tools.querySelector('[data-filter="games"]');
 
   function select(buttons, selected) {
     buttons.forEach(function (button) {
@@ -14,15 +18,34 @@
     });
   }
 
+  function filterBy(button) {
+    var topic = button.dataset.filter;
+    var gamesOnly = topic === "games";
+    select(filters, button);
+    stories.hidden = gamesOnly;
+    archive.hidden = gamesOnly;
+    viewControls.hidden = gamesOnly;
+    language.hash = gamesOnly ? "games" : "";
+    posts.forEach(function (post) {
+      post.hidden = topic !== "all" && topic !== post.dataset.topic;
+    });
+  }
+
   filters.forEach(function (button) {
     button.addEventListener("click", function () {
-      select(filters, button);
-      var topic = button.dataset.filter;
-      posts.forEach(function (post) {
-        post.hidden = topic !== "all" && topic !== post.dataset.topic;
-      });
+      filterBy(button);
+      if (button === gamesButton || location.hash === "#games") {
+        var url = new URL(location.href);
+        url.hash = button === gamesButton ? "games" : "";
+        history.replaceState(null, "", url);
+      }
     });
   });
+  function showLinkedGames() {
+    if (location.hash === "#games") filterBy(gamesButton);
+  }
+  showLinkedGames();
+  window.addEventListener("hashchange", showLinkedGames);
 
   function setView(view) {
     stories.classList.toggle("grid", view === "grid");

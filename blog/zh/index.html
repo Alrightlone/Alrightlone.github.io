@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lonely Zone · 诸俊涵</title>
-  <meta name="description" content="诸俊涵的个人博客，写 AI 研究、游戏和生活。">
+  <meta name="description" content="诸俊涵的个人博客，记录 AI 研究与生活。科研之余，也可以来玩《环球竞速》和《字符对决》。">
   <meta name="author" content="Junhan Zhu">
   <link rel="canonical" href="https://alrightlone.github.io/blog/zh/">
   <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/">
@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lonely Zone · 诸俊涵">
-  <meta property="og:description" content="诸俊涵的个人博客，写 AI 研究、游戏和生活。">
+  <meta property="og:description" content="诸俊涵的个人博客，记录 AI 研究与生活。科研之余，也可以来玩《环球竞速》和《字符对决》。">
   <meta property="og:url" content="https://alrightlone.github.io/blog/zh/">
   <meta property="og:image" content="https://alrightlone.github.io/blog/media/lonely-zone-cover.webp">
   <meta property="og:image:alt" content="Lonely Zone">
@@ -29,12 +29,12 @@
     })();
   </script>
   <link rel="stylesheet" href="../../css/academic.css">
-  <link rel="stylesheet" href="../blog.css">
+  <link rel="stylesheet" href="../blog.css?v=games">
   <script src="../../js/site.js" defer></script>
-  <script src="../blog.js" defer></script>
+  <script src="../blog.js?v=games" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#posts">跳到文章列表</a>
+  <a class="skip-link" href="#posts">跳到文章与游戏</a>
   <header class="site-header">
     <div class="site-header__inner">
       <a class="author" href="../../index.html" aria-label="返回诸俊涵的个人主页"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>诸俊涵</a>
@@ -58,9 +58,15 @@
 
     <div class="tools" hidden>
       <div class="topics" role="group" aria-label="按主题筛选">
-        <button type="button" data-filter="all" aria-pressed="true">全部文章</button>
+        <button type="button" data-filter="all" aria-pressed="true">全部</button>
         <button type="button" data-filter="research" aria-pressed="false">研究</button>
         <button type="button" data-filter="life" aria-pressed="false">生活</button>
+        <button type="button" data-filter="games" aria-pressed="false" aria-controls="games">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 5.5h8c3 0 4.2 1.9 4.9 5.2l1 5.2c.6 3-2.5 4.4-4.4 2.4L15 15.5H9l-2.5 2.8c-1.9 2-5 .6-4.4-2.4l1-5.2C3.8 7.4 5 5.5 8 5.5Z"/>
+            <path d="M6 10.5h4m-2-2v4m7-1h.1m2.4-2.4h.1"/>
+          </svg>游戏
+        </button>
       </div>
       <div class="views" role="group" aria-label="文章布局">
         <button type="button" data-view="list" aria-pressed="true" title="列表视图" aria-label="列表视图"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg></button>
@@ -68,7 +74,7 @@
       </div>
     </div>
 
-    <section id="posts" aria-label="文章" tabindex="-1">
+    <section id="posts" aria-label="文章与游戏" tabindex="-1">
       <div class="stories">
         <article data-topic="research">
           <div class="story-copy">
@@ -91,6 +97,35 @@
           </div>
         </article>
       </div>
+
+      <section class="games" id="games" data-topic="games" aria-labelledby="games-heading">
+        <h2 id="games-heading">游戏</h2>
+        <p class="games-intro">科研之余，来玩一局吧！这两款游戏都是我用剩下的 Codex 额度做的。</p>
+        <div class="game-shelf">
+          <article class="game">
+            <img src="../media/mistline.webp" width="1080" height="630" alt="" loading="lazy" decoding="async">
+            <h3>
+              <a href="https://alrightlone.github.io/Car-Race/" target="_blank" rel="noopener">
+                环球竞速
+                <span class="play"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2.6a1 1 0 0 1 1.5-.86l9 5.4a1 1 0 0 1 0 1.72l-9 5.4A1 1 0 0 1 3 13.4Z"/></svg>开始比赛</span>
+                <span class="sr-only">（在新标签页打开）</span>
+              </a>
+            </h3>
+            <p>在西湖大学云谷校区和七名对手跑一圈，或去星环轨道挑战低重力飞跃。</p>
+          </article>
+          <article class="game">
+            <img src="../one-afternoon/media/poster.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
+            <h3>
+              <a href="https://alrightlone.github.io/XY-Duel/" target="_blank" rel="noopener">
+                字符对决
+                <span class="play"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2.6a1 1 0 0 1 1.5-.86l9 5.4a1 1 0 0 1 0 1.72l-9 5.4A1 1 0 0 1 3 13.4Z"/></svg>开始对决</span>
+                <span class="sr-only">（在新标签页打开）</span>
+              </a>
+            </h3>
+            <p>从 26 位字母英雄中选一位，挑战电脑，或者拉上朋友来场同屏对决。</p>
+          </article>
+        </div>
+      </section>
 
       <section class="archive" aria-labelledby="archive-heading">
         <h2 id="archive-heading">往期文章</h2>
