@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lonely Zone · Junhan Zhu</title>
+  <meta name="description" content="Junhan Zhu’s writing on AI research, games and life.">
+  <meta name="author" content="Junhan Zhu">
+  <link rel="canonical" href="https://alrightlone.github.io/blog/">
+  <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lonely Zone · Junhan Zhu">
+  <meta property="og:description" content="Junhan Zhu’s writing on AI research, games and life.">
+  <meta property="og:url" content="https://alrightlone.github.io/blog/">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/media/lonely-zone-cover.webp">
+  <meta property="og:image:alt" content="Lonely Zone">
+  <meta property="og:image:width" content="1456">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon/favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/academic.css">
+  <link rel="stylesheet" href="blog.css">
+  <script src="../js/site.js" defer></script>
+  <script src="blog.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#posts">Skip to posts</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="author" href="../index.html" aria-label="Back to Junhan Zhu’s homepage"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Junhan Zhu</a>
+      <nav class="languages" aria-label="Blog language">
+        <span lang="en" aria-current="page">English</span> <span aria-hidden="true">/</span> <a href="zh/index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme" hidden>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-container">
+    <h1 class="masthead">
+      <picture>
+        <source media="(max-width: 600px)" srcset="media/lonely-zone-cover.webp" width="1456" height="720">
+        <img src="media/lonely-zone.webp" width="2016" height="666" fetchpriority="high" alt="Lonely Zone">
+      </picture>
+    </h1>
+
+    <div class="tools" hidden>
+      <div class="topics" role="group" aria-label="Filter by topic">
+        <button type="button" data-filter="all" aria-pressed="true">All posts</button>
+        <button type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button type="button" data-filter="life" aria-pressed="false">Life</button>
+      </div>
+      <div class="views" role="group" aria-label="Post layout">
+        <button type="button" data-view="list" aria-pressed="true" title="List view" aria-label="List view"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg></button>
+        <button type="button" data-view="grid" aria-pressed="false" title="Grid view" aria-label="Grid view"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.75" y="3.75" width="6.25" height="6.25" rx=".8"/><rect x="14" y="3.75" width="6.25" height="6.25" rx=".8"/><rect x="3.75" y="14" width="6.25" height="6.25" rx=".8"/><rect x="14" y="14" width="6.25" height="6.25" rx=".8"/></svg></button>
+      </div>
+    </div>
+
+    <section id="posts" aria-label="Posts" tabindex="-1">
+      <div class="stories">
+        <article data-topic="research">
+          <div class="story-copy">
+            <p class="meta"><span>Research</span><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            <h2><a href="obs-diff-video/index.html">OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models</a></h2>
+            <p class="excerpt">At 25% pruning, Wan2.1 ran 1.27× faster without fine-tuning. Image quality held up, but the VBench dynamic degree score fell by 45%.</p>
+          </div>
+          <div class="illustration">
+            <img src="obs-diff-video/media/obs-diff-video-logo.webp" alt="" width="1536" height="1024" decoding="async">
+          </div>
+        </article>
+        <article data-topic="life">
+          <div class="story-copy">
+            <p class="meta"><span>Life</span><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            <h2><a href="one-afternoon/index.html">I Finally Finished the Game I Started in Fifth Grade</a></h2>
+            <p class="excerpt">In fifth grade, I spent a whole summer trying to make a swordsman swing a giant sword. Years later, I found three screenshots of my old game.</p>
+          </div>
+          <div class="illustration">
+            <img src="one-afternoon/media/after-school.webp" alt="" width="640" height="360" decoding="async">
+          </div>
+        </article>
+      </div>
+
+      <section class="archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">From the archive</h2>
+        <ul>
+          <li data-topic="research">
+            <a href="https://alrightlone.github.io/Lonely-Zone/2025/12/09/OBS-Diff-imply/" hreflang="en">
+              <time datetime="2025-12-09">Dec 9, 2025</time>
+              <span lang="en">OBS-Diff: Accurate Pruning For Diffusion Models in One-Shot</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </li>
+          <li data-topic="life">
+            <a href="https://alrightlone.github.io/Lonely-Zone/2025/12/09/About-me/" hreflang="en">
+              <time datetime="2025-12-09">Dec 9, 2025</time>
+              <span lang="en">About Me and the Lonely Zone</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a href="../index.html">© Junhan Zhu</a>
+      <a href="#top">Back to top <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

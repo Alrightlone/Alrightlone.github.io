@@ -682,6 +682,20 @@ strong {
   margin-bottom: 1.1rem;
 }
 
+#writing-heading > a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: inherit;
+}
+
+#writing-heading .all-posts {
+  color: var(--link);
+  font-size: 0.9375rem;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
 /* Small mono index label that sits beside each section title */
 .home-section[data-section] > h2 {
   display: flex;

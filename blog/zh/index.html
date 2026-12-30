@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lonely Zone · 诸俊涵</title>
+  <meta name="description" content="诸俊涵的个人博客，写 AI 研究、游戏和生活。">
+  <meta name="author" content="Junhan Zhu">
+  <link rel="canonical" href="https://alrightlone.github.io/blog/zh/">
+  <link rel="alternate" hreflang="en" href="https://alrightlone.github.io/blog/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alrightlone.github.io/blog/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alrightlone.github.io/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lonely Zone · 诸俊涵">
+  <meta property="og:description" content="诸俊涵的个人博客，写 AI 研究、游戏和生活。">
+  <meta property="og:url" content="https://alrightlone.github.io/blog/zh/">
+  <meta property="og:image" content="https://alrightlone.github.io/blog/media/lonely-zone-cover.webp">
+  <meta property="og:image:alt" content="Lonely Zone">
+  <meta property="og:image:width" content="1456">
+  <meta property="og:image:height" content="720">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../images/favicon/favicon.ico">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/academic.css">
+  <link rel="stylesheet" href="../blog.css">
+  <script src="../../js/site.js" defer></script>
+  <script src="../blog.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#posts">跳到文章列表</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="author" href="../../index.html" aria-label="返回诸俊涵的个人主页"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>诸俊涵</a>
+      <nav class="languages" aria-label="博客语言">
+        <a href="../index.html" hreflang="en" lang="en">English</a> <span aria-hidden="true">/</span> <span lang="zh-CN" aria-current="page">中文</span>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="切换到深色模式" title="切换到深色模式" hidden>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-container">
+    <h1 class="masthead">
+      <picture>
+        <source media="(max-width: 600px)" srcset="../media/lonely-zone-cover.webp" width="1456" height="720">
+        <img src="../media/lonely-zone.webp" width="2016" height="666" fetchpriority="high" alt="Lonely Zone">
+      </picture>
+    </h1>
+
+    <div class="tools" hidden>
+      <div class="topics" role="group" aria-label="按主题筛选">
+        <button type="button" data-filter="all" aria-pressed="true">全部文章</button>
+        <button type="button" data-filter="research" aria-pressed="false">研究</button>
+        <button type="button" data-filter="life" aria-pressed="false">生活</button>
+      </div>
+      <div class="views" role="group" aria-label="文章布局">
+        <button type="button" data-view="list" aria-pressed="true" title="列表视图" aria-label="列表视图"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/></svg></button>
+        <button type="button" data-view="grid" aria-pressed="false" title="网格视图" aria-label="网格视图"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.75" y="3.75" width="6.25" height="6.25" rx=".8"/><rect x="14" y="3.75" width="6.25" height="6.25" rx=".8"/><rect x="3.75" y="14" width="6.25" height="6.25" rx=".8"/><rect x="14" y="14" width="6.25" height="6.25" rx=".8"/></svg></button>
+      </div>
+    </div>
+
+    <section id="posts" aria-label="文章" tabindex="-1">
+      <div class="stories">
+        <article data-topic="research">
+          <div class="story-copy">
+            <p class="meta"><span>研究</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+            <h2><a href="../obs-diff-video/zh/index.html">OBS-Diff-Video：<span>视频扩散模型的</span><span>一次性结构化剪枝</span></a></h2>
+            <p class="excerpt">把目标剪枝率设为 25% 后，Wan2.1 无需微调就实现了 1.27 倍加速。画面质量接近原模型，但 VBench 动态程度得分下降了 45%。</p>
+          </div>
+          <div class="illustration">
+            <img src="../obs-diff-video/media/obs-diff-video-logo.webp" alt="" width="1536" height="1024" decoding="async">
+          </div>
+        </article>
+        <article data-topic="life">
+          <div class="story-copy">
+            <p class="meta"><span>生活</span><time datetime="2026-12-23">2026 年 12 月 23 日</time></p>
+            <h2><a href="../one-afternoon/zh/index.html"><span>我把五年级</span><span>没做完的游戏</span><span>做完了</span></a></h2>
+            <p class="excerpt">五年级那年，我花了整整一个暑假，想让屏幕上的剑客劈下那一剑。多年后，我翻出了当年留下的三张截图。</p>
+          </div>
+          <div class="illustration">
+            <img src="../one-afternoon/media/after-school.webp" alt="" width="640" height="360" decoding="async">
+          </div>
+        </article>
+      </div>
+
+      <section class="archive" aria-labelledby="archive-heading">
+        <h2 id="archive-heading">往期文章</h2>
+        <ul>
+          <li data-topic="research">
+            <a href="https://alrightlone.github.io/Lonely-Zone/2025/12/09/OBS-Diff-imply/" hreflang="en">
+              <time datetime="2025-12-09">2025 年 12 月 9 日</time>
+              <span lang="en">OBS-Diff: Accurate Pruning For Diffusion Models in One-Shot</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </li>
+          <li data-topic="life">
+            <a href="https://alrightlone.github.io/Lonely-Zone/2025/12/09/About-me/" hreflang="en">
+              <time datetime="2025-12-09">2025 年 12 月 9 日</time>
+              <span lang="en">About Me and the Lonely Zone</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <a href="../../index.html">© 诸俊涵</a>
+      <a href="#top">回到顶部 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -10,7 +10,7 @@ window.shellData = (function () {
     github: "https://github.com/Alrightlone",
     linkedin: "https://www.linkedin.com/in/junhan-zhu-005313361/",
     x: "https://x.com/Alright_lone",
-    blog: "index.html#writing",
+    blog: "blog/index.html",
     cv: "work/CV_JunhanZhu_8_25.pdf",
     slides: "work/Research.pdf"
   };
@@ -71,7 +71,7 @@ window.shellData = (function () {
       { date: "Jan 2026", text: "**OBS-Diff** has been accepted to **ICLR 2026**! A huge thanks to my supervisor, Prof. Huan Wang, and all co-authors. Let's talk about sparsity and efficiency in Brazil!" },
       { date: "Jan 2026", text: "Started my exchange semester at **Nanyang Technological University (NTU)** in Singapore!" },
       { date: "Jan 2026", text: "**OBS-Diff** models are now available on [HuggingFace](https://huggingface.co/Alrightlone)! Achieving training-free, one-shot structured pruning for [SDXL (10-30%)](https://huggingface.co/Alrightlone/OBS-Diff-SDXL) and [SD3.5-Large (15-30%)](https://huggingface.co/Alrightlone/OBS-Diff-SD3.5-Large)." },
-      { date: "Dec 2025", text: "My personal blog, **Lonely Zone**, is launched! [Lonely Zone](https://alrightlone.github.io/Lonely-Zone/)" },
+      { date: "Dec 2025", text: "My personal blog, **Lonely Zone**, is launched! [Lonely Zone](blog/index.html)" },
       { date: "Oct 2025", text: "Honored to receive the **Outstanding Bachelor's Student** award from Westlake University." },
       { date: "Oct 2025", text: "Our work, **OBS-Diff**, is released as a preprint. It is my first paper as a leading author! [arXiv](https://arxiv.org/abs/2510.06751) [code](https://github.com/Alrightlone/OBS-Diff)" },
       { date: "May 2025", text: "Released **SparAlloc**, a modular benchmark and toolkit for decoupled sparsity allocation in LLM pruning. [code](https://github.com/Alrightlone/SparAlloc)" },

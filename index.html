@@ -15,7 +15,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="css/academic.css?v=20261225">
+  <link rel="stylesheet" href="css/academic.css?v=20261231">
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
         <a href="#news">News</a>
         <a href="#publications">Publications</a>
         <a href="#codebase">Projects</a>
-        <a href="#writing">Blogs</a>
+        <a href="blog/index.html">Blogs</a>
         <a href="#education">Education</a>
         <a href="#awards">Awards</a>
         <a href="#academicservices">Services</a>
@@ -51,7 +51,7 @@
         <p class="profile-summary">My research focuses on <strong>Efficient AI</strong>, and I work closely with <a href="https://huanwang.tech/">Prof. Huan Wang</a> at Westlake University. In 2027, I will begin my Ph.D. at <a href="https://www.cuhk.edu.hk/english/">The Chinese University of Hong Kong (CUHK)</a>, advised by <a href="https://wyliu.com/">Prof. Weiyang Liu</a>.</p>
         <p class="profile-summary">I'm always open to collaborations and discussions. Feel free to contact me at <a href="mailto:zhujunhan@westlake.edu.cn">zhujunhan@westlake.edu.cn</a>.</p>
         <p class="profile-summary">There is also a <a href="shell.html">terminal-style view</a> if you want to browse this page as a shell — try <code>help</code>, <code>tree</code> or <code>papers</code>.</p>
-        <nav class="profile-links" aria-label="Contact and profiles"><a href="mailto:zhujunhan@westlake.edu.cn">Email</a> <span aria-hidden="true">/</span> <a href="https://scholar.google.com/citations?hl=en&amp;user=kWEQRU0AAAAJ">Scholar</a> <span aria-hidden="true">/</span> <a href="https://github.com/Alrightlone">GitHub</a> <span aria-hidden="true">/</span> <a href="https://www.linkedin.com/in/junhan-zhu-005313361/">LinkedIn</a> <span aria-hidden="true">/</span> <a href="work/CV_JunhanZhu_8_25.pdf">CV</a> <span aria-hidden="true">/</span> <a href="#writing">Blog</a> <span aria-hidden="true">/</span> <a href="https://x.com/Alright_lone">X</a></nav>
+        <nav class="profile-links" aria-label="Contact and profiles"><a href="mailto:zhujunhan@westlake.edu.cn">Email</a> <span aria-hidden="true">/</span> <a href="https://scholar.google.com/citations?hl=en&amp;user=kWEQRU0AAAAJ">Scholar</a> <span aria-hidden="true">/</span> <a href="https://github.com/Alrightlone">GitHub</a> <span aria-hidden="true">/</span> <a href="https://www.linkedin.com/in/junhan-zhu-005313361/">LinkedIn</a> <span aria-hidden="true">/</span> <a href="work/CV_JunhanZhu_8_25.pdf">CV</a> <span aria-hidden="true">/</span> <a href="blog/index.html">Blog</a> <span aria-hidden="true">/</span> <a href="https://x.com/Alright_lone">X</a></nav>
       </div>
       <figure class="profile-photo">
         <a href="images/images/JunhanZhu2.png" aria-label="Open portrait of Junhan Zhu"><img src="images/home/JunhanZhu2.png" alt="Junhan Zhu" width="404" height="420" fetchpriority="high"></a>
@@ -99,7 +99,7 @@
             <li><time datetime="2026-01">Jan 2026</time><div><strong>OBS-Diff</strong> has been accepted to <strong>ICLR 2026</strong>! A huge thanks to my supervisor, Prof. Huan Wang, and all co-authors. Let&#x27;s talk about sparsity and efficiency in Brazil!</div></li>
             <li><time datetime="2026-01">Jan 2026</time><div>Started my exchange semester at <strong>Nanyang Technological University (NTU)</strong> in Singapore!</div></li>
             <li><time datetime="2026-01">Jan 2026</time><div><strong>OBS-Diff</strong> models are now available on <a href="https://huggingface.co/Alrightlone">HuggingFace!</a> Achieving training-free, one-shot structured pruning for <a href="https://huggingface.co/Alrightlone/OBS-Diff-SDXL">SDXL (10-30%)</a> and <a href="https://huggingface.co/Alrightlone/OBS-Diff-SD3.5-Large">SD3.5-Large (15-30%)</a>.</div></li>
-            <li><time datetime="2025-12">Dec 2025</time><div>My personal blog, <strong>&quot;Lonely Zone&quot;</strong>, is launched! Check it out here: <a href="https://alrightlone.github.io/Lonely-Zone/">[Lonely Zone]!</a></div></li>
+            <li><time datetime="2025-12">Dec 2025</time><div>My personal blog, <strong>&quot;Lonely Zone&quot;</strong>, is launched! Check it out here: <a href="blog/index.html">[Lonely Zone]!</a></div></li>
             <li><time datetime="2025-10">Oct 2025</time><div>Honored to receive the <strong>Outstanding Bachelor&#x27;s Student</strong> award from Westlake University.</div></li>
             <li><time datetime="2025-10">Oct 2025</time><div>Our work, <strong>OBS-Diff</strong>, is released as a preprint. It is my first paper as a leading author! <a href="https://arxiv.org/abs/2510.06751">[arXiv]</a> <a href="https://github.com/Alrightlone/OBS-Diff">[code]</a></div></li>
             <li><time datetime="2025-05">May 2025</time><div>Released <strong>SparAlloc</strong>, a modular benchmark and toolkit for decoupled sparsity allocation in LLM pruning. <a href="https://github.com/Alrightlone/SparAlloc">[code]</a></div></li>
@@ -216,8 +216,8 @@
         </div>
       </article>
     </section>
-    <section id="writing" class="home-section" data-section="Blogs" aria-labelledby="writing-heading">
-      <h2 id="writing-heading">Blogs</h2>
+    <section id="writing" class="home-section" aria-labelledby="writing-heading">
+      <h2 id="writing-heading"><a href="blog/index.html">Blogs <span class="all-posts">Lonely Zone <span aria-hidden="true">→</span></span></a></h2>
       <article class="publication essay">
         <a class="publication-image" href="blog/obs-diff-video/index.html" aria-label="Read OBS-Diff-Video: One-Shot Structured Pruning of Video Diffusion Models">
           <img class="project-mark" src="blog/obs-diff-video/media/obs-diff-video-logo.webp" width="1536" height="1024" alt="OBS-Diff-Video logo. A rabbit prunes a neural connection beside a stack of video frames." loading="lazy" decoding="async">

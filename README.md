@@ -24,7 +24,9 @@ Then open http://localhost:8000. You can also open `index.html` directly in a br
 
 ## Edit
 
-- `index.html`: biography, journey timeline, news, publications, projects, education, awards, and services.
+- `index.html`: biography, journey timeline, news, publications, projects, recent posts, education, awards, and services.
+- `blog/index.html` and `blog/zh/index.html`: English and Chinese indexes for [Lonely Zone](https://alrightlone.github.io/blog/). Add posts to both lists with the same topic, then update the homepage previews and `shell/data.js`. The 2025 archive links to the original posts.
+- `blog/media/`: responsive WebP copies of [the wide banner](https://github.com/Alrightlone/Lonely-Zone/blob/5c35c99213e6e8908ffbb13bf693a6df35d1d7ca/figs/lonelyzone.png) and [the mobile cover](https://github.com/Alrightlone/Lonely-Zone/blob/5c35c99213e6e8908ffbb13bf693a6df35d1d7ca/figs/logo_cover.png) from the original Lonely Zone repository.
 - `css/academic.css`: layout, typography, dark mode, mobile styles, and print styles.
 - `js/site.js`: optional enhancements — highlights the current section in the nav, powers the news "show all" button, and handles the light/dark toggle.
 - `shell.html`, `shell/shell.css`, `shell/shell.js`: a terminal-style view of the same content. `shell/data.js` holds its text, so update it alongside `index.html`; `shell/wordmark.svg` is the hand-set block lettering for the name (edit the paths, not a font).
@@ -39,4 +41,4 @@ The design and styles are adapted from [Yanchen Huang's website](https://github.
 
 ## Publish
 
-Commit and push the changes to the branch configured for this repository's GitHub Pages deployment. Keep the existing images and PDFs in the repository. The separately hosted blog and research project pages retain their existing URLs.
+Commit and push the changes to the branch configured for this repository's GitHub Pages deployment. Keep the existing images and PDFs in the repository. The blog index and bilingual posts live under `/blog/`. The original `/Lonely-Zone/` archive and research project pages retain their existing URLs.

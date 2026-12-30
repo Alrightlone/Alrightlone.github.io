@@ -345,7 +345,7 @@
         ["news [n|all]", "recent updates"],
         ["papers [id]", "publications, or one by id"],
         ["projects", "open-source projects"],
-        ["blog", "personal essays in English and Chinese"],
+        ["blog", "Lonely Zone · research and personal essays"],
         ["education", "degrees and exchanges"],
         ["awards", "honors and scholarships"],
         ["services", "reviewing"],
@@ -446,6 +446,7 @@
     },
 
     blog: function () {
+      out("[Lonely Zone](" + data.links.blog + ") · [中文](blog/zh/index.html)");
       data.writing.forEach(function (post) {
         out(post.date + "  **" + post.title + "**  [English](" + post.en + ") / [中文](" + post.zh + ")");
       });
